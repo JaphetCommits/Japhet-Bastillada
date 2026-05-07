@@ -140,6 +140,42 @@
   box-shadow: 0 0 5px rgba(100,100,100,0.4);
 }
 
+/* ---------- experience rows ---------- */
+.exp-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 8px 10px;
+  border: 1px solid #222;
+  background: transparent;
+  cursor: default;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.exp-row:hover {
+  background: #ffffff;
+  border-color: #ffffff;
+}
+
+.exp-row-title {
+  color: #ccc;
+  transition: color 0.15s;
+}
+.exp-row:hover .exp-row-title { color: #000; }
+
+.exp-row-sub {
+  color: #444;
+  transition: color 0.15s;
+}
+.exp-row:hover .exp-row-sub { color: #333; }
+
+.exp-row-year {
+  color: #333;
+  margin-top: 2px;
+  transition: color 0.15s;
+}
+.exp-row:hover .exp-row-year { color: #555; }
+
 /* ---------- cert icon ---------- */
 .cert-icon {
   width: 30px;
