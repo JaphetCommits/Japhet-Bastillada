@@ -1,3 +1,5 @@
+import { motion } from "framer-motion";
+
 const certs = [
   { name: "Huawei Developer Expert", org: "Huawei", icon: "★" },
   { name: "Generative AI Leader", org: "Google", icon: "◈" },
@@ -17,16 +19,26 @@ export default function RecentCertifications() {
         </a>
       </div>
       <div className="space-y-3">
-        {certs.map((cert) => (
-          <div key={cert.name} className="flex items-center gap-3">
-            <div className="cert-icon text-[#999] font-bold text-[13px]" style={{ filter: "none" }}>
+        {certs.map((cert, i) => (
+          <motion.div
+            key={cert.name}
+            className="flex items-center gap-3 cursor-default"
+            initial={{ opacity: 0, x: -12 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ delay: i * 0.1, duration: 0.3 }}
+            whileHover={{ x: 4 }}
+          >
+            <div
+              className="cert-icon text-[#999] font-bold text-[13px]"
+              style={{ filter: "none" }}
+            >
               {cert.icon}
             </div>
             <div>
               <p className="text-[13px] font-medium text-[#e0e0e0]">{cert.name}</p>
               <p className="text-[11px] text-[#777]">{cert.org}</p>
             </div>
-          </div>
+          </motion.div>
         ))}
       </div>
     </section>

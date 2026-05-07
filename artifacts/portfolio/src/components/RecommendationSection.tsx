@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 
 const recommendations = [
   {
@@ -23,40 +24,59 @@ const recommendations = [
 
 export default function RecommendationSection() {
   const [current, setCurrent] = useState(0);
+  const [dir, setDir] = useState(1);
+
+  function go(i: number) {
+    setDir(i > current ? 1 : -1);
+    setCurrent(i);
+  }
+
   const rec = recommendations[current];
 
   return (
     <section className="p-5">
       <h2 className="section-title mb-4">Recommendations</h2>
-      <div className="min-h-[100px]">
-        <blockquote className="text-[13px] text-[#aaa] leading-[1.8] mb-4 italic">
-          <span className="text-[#555] text-lg mr-1">"</span>
-          {rec.quote}
-          <span className="text-[#555] text-lg ml-1">"</span>
-        </blockquote>
-        <div className="flex items-center gap-3">
-          <div
-            className="w-8 h-8 flex items-center justify-center text-[10px] font-bold text-[#e0e0e0] flex-shrink-0"
-            style={{ background: "linear-gradient(135deg, #3a3a3a, #1e1e1e)", border: "1px solid #444" }}
+
+      <div className="min-h-[120px] relative overflow-hidden">
+        <AnimatePresence mode="wait" custom={dir}>
+          <motion.div
+            key={current}
+            custom={dir}
+            initial={{ opacity: 0, x: dir * 30 }}
+            animate={{ opacity: 1, x: 0 }}
+            exit={{ opacity: 0, x: dir * -30 }}
+            transition={{ duration: 0.3, ease: "easeInOut" }}
           >
-            {rec.initials}
-          </div>
-          <div>
-            <p className="text-[12px] font-semibold text-[#e0e0e0]">{rec.name}</p>
-            <p className="text-[11px] text-[#777]">{rec.role}</p>
-          </div>
-        </div>
+            <blockquote className="text-[13px] text-[#aaa] leading-[1.8] mb-4 italic">
+              <span className="text-[#555] text-lg mr-1">"</span>
+              {rec.quote}
+              <span className="text-[#555] text-lg ml-1">"</span>
+            </blockquote>
+            <div className="flex items-center gap-3">
+              <div
+                className="w-8 h-8 flex items-center justify-center text-[10px] font-bold text-[#e0e0e0] flex-shrink-0"
+                style={{ background: "linear-gradient(135deg, #3a3a3a, #1e1e1e)", border: "1px solid #444" }}
+              >
+                {rec.initials}
+              </div>
+              <div>
+                <p className="text-[12px] font-semibold text-[#e0e0e0]">{rec.name}</p>
+                <p className="text-[11px] text-[#777]">{rec.role}</p>
+              </div>
+            </div>
+          </motion.div>
+        </AnimatePresence>
       </div>
+
       <div className="flex items-center gap-1.5 mt-4">
         {recommendations.map((_, i) => (
-          <button
+          <motion.button
             key={i}
-            onClick={() => setCurrent(i)}
-            className="h-[3px] transition-all duration-200"
-            style={{
-              width: i === current ? "16px" : "4px",
-              background: i === current ? "#888" : "#2a2a2a",
-            }}
+            onClick={() => go(i)}
+            className="h-[3px]"
+            animate={{ width: i === current ? 16 : 4, background: i === current ? "#888" : "#2a2a2a" }}
+            transition={{ duration: 0.2 }}
+            whileHover={{ background: "#aaa" }}
           />
         ))}
       </div>

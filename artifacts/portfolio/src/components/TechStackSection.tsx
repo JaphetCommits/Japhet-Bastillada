@@ -1,3 +1,5 @@
+import { motion } from "framer-motion";
+
 const categories = [
   {
     name: "Frontend",
@@ -26,18 +28,23 @@ export default function TechStackSection() {
         </a>
       </div>
       <div className="space-y-4">
-        {categories.map((cat) => (
+        {categories.map((cat, ci) => (
           <div key={cat.name}>
             <p className="text-[11px] font-medium text-[#666] mb-2 uppercase tracking-wide">{cat.name}</p>
             <div className="flex flex-wrap gap-1.5">
-              {cat.skills.map((name) => (
-                <span
+              {cat.skills.map((name, si) => (
+                <motion.span
                   key={name}
-                  className="inline-flex items-center text-[11px] font-medium px-2.5 py-1 text-[#c0c0c0]"
+                  className="inline-flex items-center text-[11px] font-medium px-2.5 py-1 text-[#c0c0c0] cursor-default"
                   style={{ background: "linear-gradient(135deg, #242424, #181818)", border: "1px solid #333" }}
+                  initial={{ opacity: 0, scale: 0.85 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ delay: ci * 0.08 + si * 0.04, duration: 0.25 }}
+                  whileHover={{ scale: 1.08, color: "#ffffff", borderColor: "#555" }}
+                  whileTap={{ scale: 0.95 }}
                 >
                   {name}
-                </span>
+                </motion.span>
               ))}
             </div>
           </div>
