@@ -1,21 +1,16 @@
 const bios = [
-  'I am a first-year Computer Science student and freelancer with a dual passion for software engineering and digital design. My journey is defined by a "builder" mindset—whether it\'s developing RFID-based systems like TimeGym or crafting brand identities through Kodigo.',
-  'I am a first-year Computer Science student and freelancer with a dual passion for software engineering and digital design. My journey is defined by a "builder" mindset—whether it\'s developing RFID-based systems like TimeGym or crafting brand identities through Kodigo.',
-  'I am a first-year Computer Science student and freelancer with a dual passion for software engineering and digital design. My journey is defined by a "builder" mindset—whether it\'s developing RFID-based systems like TimeGym or crafting brand identities through Kodigo.',
+  "I'm a first-year Computer Science student and freelancer with a dual passion for software engineering and digital design. My journey is defined by a \"builder\" mindset—whether it's developing RFID-based systems like TimeGym or crafting brand identities through Kodigo.",
+  "I've helped startups and local businesses grow and streamline their processes through software solutions. I've also built a community of developers, sharing knowledge and mentoring aspiring engineers in the region.",
+  "Lately, I've been diving deeper into the world of artificial intelligence, focusing on integrating AI tools and techniques into modern applications. My work in this area includes developing AI-powered solutions and leveraging generative AI to optimize development workflows.",
 ];
 
 export default function AboutSection() {
   return (
     <section className="p-5">
-      <h2 className="text-sm font-semibold text-white flex items-center gap-2 mb-4">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-[#888]">
-          <rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 9h6M9 12h6M9 15h4"/>
-        </svg>
-        About
-      </h2>
+      <h2 className="section-title mb-4">About</h2>
       <div className="space-y-3">
         {bios.map((para, i) => (
-          <p key={i} className="text-sm text-[#aaa] leading-relaxed">
+          <p key={i} className="text-[13px] text-[#999] leading-[1.75]">
             {para}
           </p>
         ))}

@@ -2,36 +2,52 @@ import { useState } from "react";
 
 const recommendations = [
   {
-    name: "Chris Mosta",
-    text: 'I am a first-year Computer Science student and freelancer with a dual passion for software engineering and digital design. My journey is defined by a "builder" mindset—whether it\'s developing RFID-based systems like TimeGym or crafting brand identities through Kodigo.',
+    quote: "Japhet's teaching approach is incredibly hands-on, and the projects significantly accelerated my learning process. I am truly grateful for the mentorship I received from him during my web development internship.",
+    name: "John Edmerson Flzarra",
+    role: "Jr. Full-stack Developer, PocketDevs",
+    avatar: "JE",
   },
   {
+    quote: "Working with Japhet is always a great experience. He brings exceptional technical depth, creative thinking, and a genuine passion for building things that make a real difference.",
     name: "Maria Santos",
-    text: "Japhet is an exceptional developer who consistently delivers high-quality work. His attention to detail and ability to solve complex problems make him a truly valuable collaborator on any project.",
+    role: "Frontend Developer, TechCo",
+    avatar: "MS",
   },
   {
+    quote: "Japhet is one of those rare developers who can bridge the gap between design and engineering seamlessly. His attention to detail and dedication to quality are unmatched.",
     name: "Rafael Cruz",
-    text: "Working with Japhet has been a great experience. He brings creativity and technical expertise to every project he takes on, always going above and beyond expectations.",
+    role: "Product Manager, StartupPH",
+    avatar: "RC",
   },
 ];
 
 export default function RecommendationSection() {
   const [current, setCurrent] = useState(0);
+  const rec = recommendations[current];
 
   return (
-    <section className="p-5 flex flex-col h-full">
-      <h2 className="text-sm font-semibold text-white flex items-center gap-2 mb-4">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-[#888]">
-          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
-        </svg>
-        Recommendation
-      </h2>
+    <section className="p-5">
+      <h2 className="section-title mb-4">Recommendations</h2>
 
-      <div className="flex-1">
-        <p className="text-sm font-semibold text-[#ddd] mb-2">{recommendations[current].name}</p>
-        <p className="text-xs text-[#888] leading-relaxed">
-          {recommendations[current].text}
-        </p>
+      <div className="min-h-[100px]">
+        <blockquote className="text-[13px] text-[#888] leading-[1.8] mb-4 italic">
+          <span className="text-[#444] text-xl mr-1">"</span>
+          {rec.quote}
+          <span className="text-[#444] text-xl ml-1">"</span>
+        </blockquote>
+
+        <div className="flex items-center gap-3">
+          <div
+            className="w-8 h-8 rounded-full flex items-center justify-center text-[10px] font-bold text-white flex-shrink-0"
+            style={{ background: "linear-gradient(135deg, #7b5ea7, #4a7dd4)" }}
+          >
+            {rec.avatar}
+          </div>
+          <div>
+            <p className="text-[12px] font-semibold text-[#ddd]">{rec.name}</p>
+            <p className="text-[11px] text-[#555]">{rec.role}</p>
+          </div>
+        </div>
       </div>
 
       <div className="flex items-center gap-1.5 mt-4">
@@ -39,8 +55,10 @@ export default function RecommendationSection() {
           <button
             key={i}
             onClick={() => setCurrent(i)}
-            className={`h-1.5 rounded-full transition-all duration-200 ${
-              i === current ? "w-4 bg-blue-500" : "w-1.5 bg-[#444]"
+            className={`h-1 rounded-full transition-all duration-200 ${
+              i === current
+                ? "w-4 bg-gradient-to-r from-[#7b5ea7] to-[#4a7dd4]"
+                : "w-1 bg-[#333]"
             }`}
           />
         ))}

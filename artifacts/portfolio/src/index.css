@@ -20,13 +20,13 @@
 }
 
 :root {
-  --background: 0 0% 11%;
+  --background: 0 0% 7%;
   --foreground: 0 0% 93%;
-  --border: 0 0% 20%;
-  --card: 0 0% 15%;
+  --border: 0 0% 16%;
+  --card: 0 0% 10%;
   --card-foreground: 0 0% 93%;
-  --muted: 0 0% 18%;
-  --muted-foreground: 0 0% 55%;
+  --muted: 0 0% 13%;
+  --muted-foreground: 0 0% 50%;
   --primary: 214 80% 56%;
   --primary-foreground: 0 0% 100%;
   --app-font-sans: 'Inter', sans-serif;
@@ -40,4 +40,119 @@
   body {
     @apply bg-background text-foreground font-sans antialiased;
   }
+}
+
+.section-card {
+  background: #191919;
+  border: 1px solid #262626;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.section-title {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tech-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.7rem;
+  font-weight: 500;
+  padding: 3px 8px;
+  border-radius: 5px;
+  border: 1px solid #2e2e2e;
+  background: #1e1e1e;
+  color: #ccc;
+  white-space: nowrap;
+}
+
+.view-all-link {
+  font-size: 0.7rem;
+  color: #666;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  transition: color 0.15s;
+}
+.view-all-link:hover { color: #aaa; }
+
+.profile-header-bg {
+  background: #191919;
+  position: relative;
+  overflow: hidden;
+}
+
+.profile-header-bg::before {
+  content: '';
+  position: absolute;
+  top: -60px;
+  left: -60px;
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, rgba(99, 60, 180, 0.18) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.profile-header-bg::after {
+  content: '';
+  position: absolute;
+  bottom: -40px;
+  right: -40px;
+  width: 200px;
+  height: 200px;
+  background: radial-gradient(circle, rgba(30, 80, 200, 0.12) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.gradient-tag {
+  background: linear-gradient(135deg, #1e1235 0%, #0d1a3d 100%);
+  border: 1px solid rgba(120, 80, 220, 0.25);
+  color: #b0a0e0;
+  font-size: 0.72rem;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-weight: 500;
+}
+
+.exp-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #3a3a3a;
+  flex-shrink: 0;
+  margin-top: 4px;
+}
+
+.exp-dot.active {
+  background: linear-gradient(135deg, #7b5ea7, #4a7dd4);
+}
+
+.cert-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #1e1235, #0d1a3d);
+  border: 1px solid #2e2e2e;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 14px;
+}
+
+.project-card {
+  background: #141414;
+  border: 1px solid #242424;
+  border-radius: 8px;
+  padding: 12px;
+  transition: border-color 0.15s;
+}
+.project-card:hover {
+  border-color: #3a3a3a;
 }
