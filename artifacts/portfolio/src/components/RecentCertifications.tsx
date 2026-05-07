@@ -16,19 +16,15 @@ export default function RecentCertifications() {
           </svg>
         </a>
       </div>
-
       <div className="space-y-3">
         {certs.map((cert) => (
           <div key={cert.name} className="flex items-center gap-3">
-            <div
-              className="cert-icon text-[#666] font-bold text-[13px]"
-              style={{ filter: "none" }}
-            >
+            <div className="cert-icon text-[#999] font-bold text-[13px]" style={{ filter: "none" }}>
               {cert.icon}
             </div>
             <div>
-              <p className="text-[13px] font-medium text-[#ccc]">{cert.name}</p>
-              <p className="text-[11px] text-[#444]">{cert.org}</p>
+              <p className="text-[13px] font-medium text-[#e0e0e0]">{cert.name}</p>
+              <p className="text-[11px] text-[#777]">{cert.org}</p>
             </div>
           </div>
         ))}

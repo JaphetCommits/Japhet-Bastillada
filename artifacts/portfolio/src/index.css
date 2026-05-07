@@ -96,7 +96,7 @@
 .section-title {
   font-size: 0.875rem;
   font-weight: 600;
-  color: #e8e8e8;
+  color: #f0f0f0;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -104,19 +104,19 @@
 
 .view-all-link {
   font-size: 0.7rem;
-  color: #555;
+  color: #888;
   display: inline-flex;
   align-items: center;
   gap: 3px;
   transition: color 0.15s;
 }
-.view-all-link:hover { color: #999; }
+.view-all-link:hover { color: #ccc; }
 
 /* ---------- role tags ---------- */
 .gradient-tag {
   background: linear-gradient(135deg, #2e2e2e 0%, #1a1a1a 100%);
   border: 1px solid #3a3a3a;
-  color: #aaaaaa;
+  color: #cccccc;
   font-size: 0.72rem;
   padding: 3px 10px;
   border-radius: 0 !important;

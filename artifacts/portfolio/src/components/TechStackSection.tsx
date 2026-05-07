@@ -25,20 +25,16 @@ export default function TechStackSection() {
           </svg>
         </a>
       </div>
-
       <div className="space-y-4">
         {categories.map((cat) => (
           <div key={cat.name}>
-            <p className="text-[11px] font-medium text-[#444] mb-2 uppercase tracking-wide">{cat.name}</p>
+            <p className="text-[11px] font-medium text-[#666] mb-2 uppercase tracking-wide">{cat.name}</p>
             <div className="flex flex-wrap gap-1.5">
               {cat.skills.map((name) => (
                 <span
                   key={name}
-                  className="inline-flex items-center text-[11px] font-medium px-2.5 py-1 text-[#999]"
-                  style={{
-                    background: "linear-gradient(135deg, #242424, #181818)",
-                    border: "1px solid #2e2e2e",
-                  }}
+                  className="inline-flex items-center text-[11px] font-medium px-2.5 py-1 text-[#c0c0c0]"
+                  style={{ background: "linear-gradient(135deg, #242424, #181818)", border: "1px solid #333" }}
                 >
                   {name}
                 </span>

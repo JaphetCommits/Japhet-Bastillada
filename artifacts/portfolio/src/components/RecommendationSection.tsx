@@ -28,28 +28,25 @@ export default function RecommendationSection() {
   return (
     <section className="p-5">
       <h2 className="section-title mb-4">Recommendations</h2>
-
       <div className="min-h-[100px]">
-        <blockquote className="text-[13px] text-[#777] leading-[1.8] mb-4 italic">
-          <span className="text-[#444] text-lg mr-1">"</span>
+        <blockquote className="text-[13px] text-[#aaa] leading-[1.8] mb-4 italic">
+          <span className="text-[#555] text-lg mr-1">"</span>
           {rec.quote}
-          <span className="text-[#444] text-lg ml-1">"</span>
+          <span className="text-[#555] text-lg ml-1">"</span>
         </blockquote>
-
         <div className="flex items-center gap-3">
           <div
-            className="w-8 h-8 flex items-center justify-center text-[10px] font-bold text-[#ccc] flex-shrink-0"
-            style={{ background: "linear-gradient(135deg, #3a3a3a, #1e1e1e)", border: "1px solid #3a3a3a" }}
+            className="w-8 h-8 flex items-center justify-center text-[10px] font-bold text-[#e0e0e0] flex-shrink-0"
+            style={{ background: "linear-gradient(135deg, #3a3a3a, #1e1e1e)", border: "1px solid #444" }}
           >
             {rec.initials}
           </div>
           <div>
-            <p className="text-[12px] font-semibold text-[#ccc]">{rec.name}</p>
-            <p className="text-[11px] text-[#444]">{rec.role}</p>
+            <p className="text-[12px] font-semibold text-[#e0e0e0]">{rec.name}</p>
+            <p className="text-[11px] text-[#777]">{rec.role}</p>
           </div>
         </div>
       </div>
-
       <div className="flex items-center gap-1.5 mt-4">
         {recommendations.map((_, i) => (
           <button
@@ -58,9 +55,7 @@ export default function RecommendationSection() {
             className="h-[3px] transition-all duration-200"
             style={{
               width: i === current ? "16px" : "4px",
-              background: i === current
-                ? "linear-gradient(90deg, #4d4d4d, #2a2a2a)"
-                : "#2a2a2a",
+              background: i === current ? "#888" : "#2a2a2a",
             }}
           />
         ))}
