@@ -40,12 +40,15 @@ export default function RecentProjects() {
 
       <div className="grid grid-cols-2 gap-2.5">
         {projects.map((proj) => (
-          <a key={proj.name} href="#" className="project-card block">
-            <h3 className="text-[13px] font-semibold text-[#e0e0e0] mb-1">{proj.name}</h3>
-            <p className="text-[11px] text-[#777] leading-relaxed mb-2">{proj.desc}</p>
-            <span className="text-[10px] text-[#555] font-mono">{proj.url}</span>
+          <a key={proj.name} href="#" className="project-card">
+            <h3 className="text-[13px] font-semibold text-[#ccc] mb-1">{proj.name}</h3>
+            <p className="text-[11px] text-[#555] leading-relaxed mb-2">{proj.desc}</p>
+            <span className="text-[10px] text-[#3a3a3a] font-mono">{proj.url}</span>
             <div className="mt-2">
-              <span className="text-[10px] text-[#555] bg-[#1e1e1e] border border-[#2a2a2a] px-2 py-0.5">
+              <span
+                className="text-[10px] text-[#444] px-2 py-0.5"
+                style={{ background: "#1a1a1a", border: "1px solid #252525" }}
+              >
                 {proj.tag}
               </span>
             </div>

@@ -15,13 +15,13 @@ export default function ExperienceSection() {
       <h2 className="section-title mb-4">Experience</h2>
       <div>
         {experience.map((item, i) => (
-          <div key={i} className="flex items-start gap-2.5 py-2.5 border-b border-[#1e1e1e] last:border-0">
+          <div key={i} className="flex items-start gap-2.5 py-2.5 border-b border-[#1c1c1c] last:border-0">
             <div className={`exp-dot mt-1.5 ${item.active ? "active" : ""}`} />
             <div className="flex-1 min-w-0">
-              <p className="text-[12px] font-semibold text-[#ddd] leading-snug">{item.role}</p>
-              <p className="text-[11px] text-[#555] mt-0.5 leading-tight">{item.company}</p>
+              <p className="text-[12px] font-semibold text-[#ccc] leading-snug">{item.role}</p>
+              <p className="text-[11px] text-[#444] mt-0.5 leading-tight">{item.company}</p>
             </div>
-            <span className="text-[10px] text-[#444] flex-shrink-0 mt-0.5 font-mono">{item.year}</span>
+            <span className="text-[10px] text-[#333] flex-shrink-0 mt-0.5 font-mono">{item.year}</span>
           </div>
         ))}
       </div>

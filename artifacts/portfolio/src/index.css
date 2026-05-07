@@ -11,8 +11,6 @@
   --color-card-foreground: hsl(var(--card-foreground));
   --color-muted: hsl(var(--muted));
   --color-muted-foreground: hsl(var(--muted-foreground));
-  --color-primary: hsl(var(--primary));
-  --color-primary-foreground: hsl(var(--primary-foreground));
   --font-sans: var(--app-font-sans);
   --radius-sm: 0px;
   --radius-md: 0px;
@@ -20,15 +18,13 @@
 }
 
 :root {
-  --background: 0 0% 7%;
-  --foreground: 0 0% 93%;
-  --border: 0 0% 16%;
-  --card: 0 0% 10%;
-  --card-foreground: 0 0% 93%;
-  --muted: 0 0% 13%;
-  --muted-foreground: 0 0% 50%;
-  --primary: 214 80% 56%;
-  --primary-foreground: 0 0% 100%;
+  --background: 0 0% 0%;
+  --foreground: 0 0% 90%;
+  --border: 0 0% 14%;
+  --card: 0 0% 7%;
+  --card-foreground: 0 0% 90%;
+  --muted: 0 0% 10%;
+  --muted-foreground: 0 0% 40%;
   --app-font-sans: 'Inter', sans-serif;
   --radius: 0px;
 }
@@ -40,14 +36,15 @@
   }
   body {
     @apply text-foreground font-sans antialiased;
-    background: linear-gradient(135deg, #0a0a12 0%, #0d0d0d 40%, #0a0f1a 70%, #0d0a14 100%);
+    background: linear-gradient(160deg, #3a3a3a 0%, #222222 25%, #111111 55%, #000000 100%);
     min-height: 100vh;
   }
 }
 
+/* ---------- card ---------- */
 .section-card {
-  background: #161616;
-  border: 1px solid #242424;
+  background: linear-gradient(145deg, #2a2a2a 0%, #1a1a1a 40%, #111111 100%);
+  border: 1px solid #2e2e2e;
   border-radius: 0 !important;
   overflow: hidden;
   position: relative;
@@ -56,15 +53,50 @@
 .section-card::before {
   content: '';
   position: absolute;
-  inset: 0;
-  background: linear-gradient(135deg, rgba(80, 40, 160, 0.04) 0%, transparent 60%);
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #4d4d4d, transparent);
   pointer-events: none;
 }
 
+/* ---------- header card ---------- */
+.profile-header-bg {
+  background: linear-gradient(135deg, #3a3a3a 0%, #282828 30%, #181818 65%, #0d0d0d 100%);
+  position: relative;
+  overflow: hidden;
+  border-radius: 0 !important;
+  border: 1px solid #333333;
+}
+
+.profile-header-bg::before {
+  content: '';
+  position: absolute;
+  top: -40px;
+  left: -40px;
+  width: 280px;
+  height: 280px;
+  background: radial-gradient(circle, rgba(80,80,80,0.25) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.profile-header-bg::after {
+  content: '';
+  position: absolute;
+  bottom: -40px;
+  right: -40px;
+  width: 200px;
+  height: 200px;
+  background: radial-gradient(circle, rgba(60,60,60,0.18) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+/* ---------- text ---------- */
 .section-title {
   font-size: 0.875rem;
   font-weight: 600;
-  color: #fff;
+  color: #e8e8e8;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -72,89 +104,67 @@
 
 .view-all-link {
   font-size: 0.7rem;
-  color: #666;
+  color: #555;
   display: inline-flex;
   align-items: center;
   gap: 3px;
   transition: color 0.15s;
 }
-.view-all-link:hover { color: #aaa; }
+.view-all-link:hover { color: #999; }
 
-.profile-header-bg {
-  background: #161616;
-  position: relative;
-  overflow: hidden;
-  border-radius: 0 !important;
-}
-
-.profile-header-bg::before {
-  content: '';
-  position: absolute;
-  top: -80px;
-  left: -80px;
-  width: 400px;
-  height: 400px;
-  background: radial-gradient(circle, rgba(110, 60, 210, 0.22) 0%, transparent 65%);
-  pointer-events: none;
-}
-
-.profile-header-bg::after {
-  content: '';
-  position: absolute;
-  bottom: -60px;
-  right: -60px;
-  width: 300px;
-  height: 300px;
-  background: radial-gradient(circle, rgba(30, 80, 220, 0.14) 0%, transparent 65%);
-  pointer-events: none;
-}
-
+/* ---------- role tags ---------- */
 .gradient-tag {
-  background: linear-gradient(135deg, #1e1235 0%, #0d1a3d 100%);
-  border: 1px solid rgba(120, 80, 220, 0.3);
-  color: #b0a0e0;
+  background: linear-gradient(135deg, #2e2e2e 0%, #1a1a1a 100%);
+  border: 1px solid #3a3a3a;
+  color: #aaaaaa;
   font-size: 0.72rem;
   padding: 3px 10px;
   border-radius: 0 !important;
   font-weight: 500;
 }
 
+/* ---------- experience ---------- */
 .exp-dot {
-  width: 8px;
-  height: 8px;
+  width: 7px;
+  height: 7px;
   border-radius: 50% !important;
-  background: #3a3a3a;
+  background: #333;
   flex-shrink: 0;
   margin-top: 4px;
+  border: 1px solid #444;
 }
 
 .exp-dot.active {
-  background: linear-gradient(135deg, #7b5ea7, #4a7dd4);
-  box-shadow: 0 0 6px rgba(123, 94, 167, 0.5);
+  background: linear-gradient(135deg, #4d4d4d, #2a2a2a);
+  border-color: #666;
+  box-shadow: 0 0 5px rgba(100,100,100,0.4);
 }
 
+/* ---------- cert icon ---------- */
 .cert-icon {
   width: 30px;
   height: 30px;
   border-radius: 0 !important;
-  background: linear-gradient(135deg, #1e1235, #0d1a3d);
-  border: 1px solid rgba(100, 60, 200, 0.3);
+  background: linear-gradient(135deg, #2e2e2e, #1a1a1a);
+  border: 1px solid #333;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
   font-size: 14px;
+  filter: grayscale(1);
 }
 
+/* ---------- project card ---------- */
 .project-card {
-  background: linear-gradient(135deg, #111118 0%, #0f0f14 100%);
-  border: 1px solid #242424;
+  background: linear-gradient(145deg, #1e1e1e 0%, #141414 100%);
+  border: 1px solid #2a2a2a;
   border-radius: 0 !important;
   padding: 12px;
   transition: border-color 0.15s, background 0.15s;
   display: block;
 }
 .project-card:hover {
-  border-color: rgba(100, 60, 200, 0.35);
-  background: linear-gradient(135deg, #131320 0%, #10101a 100%);
+  border-color: #444;
+  background: linear-gradient(145deg, #252525 0%, #1a1a1a 100%);
 }

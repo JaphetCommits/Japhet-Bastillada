@@ -1,19 +1,7 @@
 const certs = [
-  {
-    name: "Huawei Developer Expert",
-    org: "Huawei",
-    icon: "🏅",
-  },
-  {
-    name: "Generative AI Leader",
-    org: "Google",
-    icon: "🤖",
-  },
-  {
-    name: "Software Engineering",
-    org: "TechZone",
-    icon: "💻",
-  },
+  { name: "Huawei Developer Expert", org: "Huawei", icon: "★" },
+  { name: "Generative AI Leader", org: "Google", icon: "◈" },
+  { name: "Software Engineering", org: "TechZone", icon: "⬡" },
 ];
 
 export default function RecentCertifications() {
@@ -32,10 +20,15 @@ export default function RecentCertifications() {
       <div className="space-y-3">
         {certs.map((cert) => (
           <div key={cert.name} className="flex items-center gap-3">
-            <div className="cert-icon">{cert.icon}</div>
+            <div
+              className="cert-icon text-[#666] font-bold text-[13px]"
+              style={{ filter: "none" }}
+            >
+              {cert.icon}
+            </div>
             <div>
-              <p className="text-[13px] font-medium text-[#ddd]">{cert.name}</p>
-              <p className="text-[11px] text-[#666]">{cert.org}</p>
+              <p className="text-[13px] font-medium text-[#ccc]">{cert.name}</p>
+              <p className="text-[11px] text-[#444]">{cert.org}</p>
             </div>
           </div>
         ))}
