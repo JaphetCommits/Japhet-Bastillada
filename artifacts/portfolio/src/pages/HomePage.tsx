@@ -29,7 +29,7 @@ export default function HomePage() {
       <div className="max-w-5xl mx-auto px-4 py-6">
 
         <motion.div
-          className="section-card profile-header-bg mb-4"
+          className="mb-4"
           initial={{ opacity: 0, y: -16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, ease: "easeOut" }}
