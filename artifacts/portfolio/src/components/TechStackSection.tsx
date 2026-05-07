@@ -67,7 +67,7 @@ export default function TechStackSection() {
               {cat.skills.map((tech) => (
                 <span
                   key={tech.name}
-                  className="inline-flex items-center gap-1.5 text-[11px] font-medium px-2.5 py-1 rounded-md"
+                  className="inline-flex items-center gap-1.5 text-[11px] font-medium px-2.5 py-1"
                   style={{
                     color: tech.color,
                     background: tech.bg,

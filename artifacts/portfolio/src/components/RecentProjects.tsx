@@ -45,7 +45,7 @@ export default function RecentProjects() {
             <p className="text-[11px] text-[#777] leading-relaxed mb-2">{proj.desc}</p>
             <span className="text-[10px] text-[#555] font-mono">{proj.url}</span>
             <div className="mt-2">
-              <span className="text-[10px] text-[#555] bg-[#1e1e1e] border border-[#2a2a2a] px-2 py-0.5 rounded">
+              <span className="text-[10px] text-[#555] bg-[#1e1e1e] border border-[#2a2a2a] px-2 py-0.5">
                 {proj.tag}
               </span>
             </div>

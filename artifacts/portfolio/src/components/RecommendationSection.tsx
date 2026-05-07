@@ -38,7 +38,7 @@ export default function RecommendationSection() {
 
         <div className="flex items-center gap-3">
           <div
-            className="w-8 h-8 rounded-full flex items-center justify-center text-[10px] font-bold text-white flex-shrink-0"
+            className="w-8 h-8 flex items-center justify-center text-[10px] font-bold text-white flex-shrink-0"
             style={{ background: "linear-gradient(135deg, #7b5ea7, #4a7dd4)" }}
           >
             {rec.avatar}
@@ -55,11 +55,10 @@ export default function RecommendationSection() {
           <button
             key={i}
             onClick={() => setCurrent(i)}
-            className={`h-1 rounded-full transition-all duration-200 ${
-              i === current
-                ? "w-4 bg-gradient-to-r from-[#7b5ea7] to-[#4a7dd4]"
-                : "w-1 bg-[#333]"
+            className={`h-1 transition-all duration-200 ${
+              i === current ? "w-4" : "w-1 bg-[#333]"
             }`}
+            style={i === current ? { background: "linear-gradient(90deg, #7b5ea7, #4a7dd4)" } : {}}
           />
         ))}
       </div>

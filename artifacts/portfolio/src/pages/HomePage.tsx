@@ -8,7 +8,7 @@ import RecentCertifications from "@/components/RecentCertifications";
 
 export default function HomePage() {
   return (
-    <div className="min-h-screen bg-[#111111]">
+    <div className="min-h-screen">
       <div className="max-w-5xl mx-auto px-4 py-6">
 
         <div className="section-card profile-header-bg mb-4">

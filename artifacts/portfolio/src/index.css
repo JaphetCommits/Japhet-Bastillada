@@ -14,9 +14,9 @@
   --color-primary: hsl(var(--primary));
   --color-primary-foreground: hsl(var(--primary-foreground));
   --font-sans: var(--app-font-sans);
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
 }
 
 :root {
@@ -30,23 +30,35 @@
   --primary: 214 80% 56%;
   --primary-foreground: 0 0% 100%;
   --app-font-sans: 'Inter', sans-serif;
-  --radius: 0.5rem;
+  --radius: 0px;
 }
 
 @layer base {
   * {
     @apply border-border box-border;
+    border-radius: 0 !important;
   }
   body {
-    @apply bg-background text-foreground font-sans antialiased;
+    @apply text-foreground font-sans antialiased;
+    background: linear-gradient(135deg, #0a0a12 0%, #0d0d0d 40%, #0a0f1a 70%, #0d0a14 100%);
+    min-height: 100vh;
   }
 }
 
 .section-card {
-  background: #191919;
-  border: 1px solid #262626;
-  border-radius: 12px;
+  background: #161616;
+  border: 1px solid #242424;
+  border-radius: 0 !important;
   overflow: hidden;
+  position: relative;
+}
+
+.section-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(80, 40, 160, 0.04) 0%, transparent 60%);
+  pointer-events: none;
 }
 
 .section-title {
@@ -56,20 +68,6 @@
   display: flex;
   align-items: center;
   gap: 8px;
-}
-
-.tech-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  font-size: 0.7rem;
-  font-weight: 500;
-  padding: 3px 8px;
-  border-radius: 5px;
-  border: 1px solid #2e2e2e;
-  background: #1e1e1e;
-  color: #ccc;
-  white-space: nowrap;
 }
 
 .view-all-link {
@@ -83,47 +81,48 @@
 .view-all-link:hover { color: #aaa; }
 
 .profile-header-bg {
-  background: #191919;
+  background: #161616;
   position: relative;
   overflow: hidden;
+  border-radius: 0 !important;
 }
 
 .profile-header-bg::before {
   content: '';
   position: absolute;
-  top: -60px;
-  left: -60px;
-  width: 300px;
-  height: 300px;
-  background: radial-gradient(circle, rgba(99, 60, 180, 0.18) 0%, transparent 70%);
+  top: -80px;
+  left: -80px;
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(110, 60, 210, 0.22) 0%, transparent 65%);
   pointer-events: none;
 }
 
 .profile-header-bg::after {
   content: '';
   position: absolute;
-  bottom: -40px;
-  right: -40px;
-  width: 200px;
-  height: 200px;
-  background: radial-gradient(circle, rgba(30, 80, 200, 0.12) 0%, transparent 70%);
+  bottom: -60px;
+  right: -60px;
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, rgba(30, 80, 220, 0.14) 0%, transparent 65%);
   pointer-events: none;
 }
 
 .gradient-tag {
   background: linear-gradient(135deg, #1e1235 0%, #0d1a3d 100%);
-  border: 1px solid rgba(120, 80, 220, 0.25);
+  border: 1px solid rgba(120, 80, 220, 0.3);
   color: #b0a0e0;
   font-size: 0.72rem;
   padding: 3px 10px;
-  border-radius: 20px;
+  border-radius: 0 !important;
   font-weight: 500;
 }
 
 .exp-dot {
   width: 8px;
   height: 8px;
-  border-radius: 50%;
+  border-radius: 50% !important;
   background: #3a3a3a;
   flex-shrink: 0;
   margin-top: 4px;
@@ -131,14 +130,15 @@
 
 .exp-dot.active {
   background: linear-gradient(135deg, #7b5ea7, #4a7dd4);
+  box-shadow: 0 0 6px rgba(123, 94, 167, 0.5);
 }
 
 .cert-icon {
   width: 30px;
   height: 30px;
-  border-radius: 8px;
+  border-radius: 0 !important;
   background: linear-gradient(135deg, #1e1235, #0d1a3d);
-  border: 1px solid #2e2e2e;
+  border: 1px solid rgba(100, 60, 200, 0.3);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -147,12 +147,14 @@
 }
 
 .project-card {
-  background: #141414;
+  background: linear-gradient(135deg, #111118 0%, #0f0f14 100%);
   border: 1px solid #242424;
-  border-radius: 8px;
+  border-radius: 0 !important;
   padding: 12px;
-  transition: border-color 0.15s;
+  transition: border-color 0.15s, background 0.15s;
+  display: block;
 }
 .project-card:hover {
-  border-color: #3a3a3a;
+  border-color: rgba(100, 60, 200, 0.35);
+  background: linear-gradient(135deg, #131320 0%, #10101a 100%);
 }
