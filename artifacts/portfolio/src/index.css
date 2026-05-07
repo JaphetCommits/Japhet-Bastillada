@@ -36,7 +36,7 @@
   }
   body {
     @apply text-foreground font-sans antialiased;
-    background: linear-gradient(160deg, #3a3a3a 0%, #222222 25%, #111111 55%, #000000 100%);
+    background: #000000;
     min-height: 100vh;
   }
 }
