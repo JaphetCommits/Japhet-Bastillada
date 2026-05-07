@@ -1,6 +1,7 @@
-import { motion } from "framer-motion";
+import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 
-const categories = [
+const visibleCategories = [
   {
     name: "Frontend",
     skills: ["JavaScript", "TypeScript", "React", "Vue.js", "Tailwind CSS"],
@@ -15,40 +16,91 @@ const categories = [
   },
 ];
 
+const hiddenCategories = [
+  {
+    name: "Mobile",
+    skills: ["React Native", "Expo", "Flutter"],
+  },
+  {
+    name: "Databases",
+    skills: ["PostgreSQL", "MySQL", "MongoDB", "Redis", "Supabase"],
+  },
+  {
+    name: "AI & ML",
+    skills: ["OpenAI API", "LangChain", "HuggingFace", "TensorFlow", "Ollama"],
+  },
+  {
+    name: "Tools & Workflow",
+    skills: ["VS Code", "Figma", "Postman", "Linear", "GitHub Actions"],
+  },
+];
+
+function BadgeList({ cats, startDelay = 0 }: { cats: typeof visibleCategories; startDelay?: number }) {
+  return (
+    <>
+      {cats.map((cat, ci) => (
+        <div key={cat.name}>
+          <p className="text-[11px] font-medium text-[#666] mb-2 uppercase tracking-wide">{cat.name}</p>
+          <div className="flex flex-wrap gap-1.5">
+            {cat.skills.map((name, si) => (
+              <motion.span
+                key={name}
+                className="inline-flex items-center text-[11px] font-medium px-2.5 py-1 text-[#c0c0c0] cursor-default"
+                style={{ background: "linear-gradient(135deg, #242424, #181818)", border: "1px solid #333" }}
+                initial={{ opacity: 0, scale: 0.85 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ delay: startDelay + ci * 0.06 + si * 0.03, duration: 0.22 }}
+                whileHover={{ scale: 1.08, color: "#ffffff", borderColor: "#555" }}
+                whileTap={{ scale: 0.95 }}
+              >
+                {name}
+              </motion.span>
+            ))}
+          </div>
+        </div>
+      ))}
+    </>
+  );
+}
+
 export default function TechStackSection() {
+  const [expanded, setExpanded] = useState(false);
+
   return (
     <section className="p-5">
       <div className="flex items-center justify-between mb-4">
         <h2 className="section-title">Tech Stack</h2>
-        <a href="#" className="view-all-link">
-          View All
-          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-            <path d="M5 12h14M12 5l7 7-7 7"/>
-          </svg>
-        </a>
+        <button
+          onClick={() => setExpanded((v) => !v)}
+          className="view-all-link flex items-center gap-1"
+        >
+          {expanded ? "Show Less" : "View All"}
+          <motion.svg
+            width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"
+            animate={{ rotate: expanded ? 180 : 0 }}
+            transition={{ duration: 0.2 }}
+          >
+            <path d="M6 9l6 6 6-6"/>
+          </motion.svg>
+        </button>
       </div>
+
       <div className="space-y-4">
-        {categories.map((cat, ci) => (
-          <div key={cat.name}>
-            <p className="text-[11px] font-medium text-[#666] mb-2 uppercase tracking-wide">{cat.name}</p>
-            <div className="flex flex-wrap gap-1.5">
-              {cat.skills.map((name, si) => (
-                <motion.span
-                  key={name}
-                  className="inline-flex items-center text-[11px] font-medium px-2.5 py-1 text-[#c0c0c0] cursor-default"
-                  style={{ background: "linear-gradient(135deg, #242424, #181818)", border: "1px solid #333" }}
-                  initial={{ opacity: 0, scale: 0.85 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  transition={{ delay: ci * 0.08 + si * 0.04, duration: 0.25 }}
-                  whileHover={{ scale: 1.08, color: "#ffffff", borderColor: "#555" }}
-                  whileTap={{ scale: 0.95 }}
-                >
-                  {name}
-                </motion.span>
-              ))}
-            </div>
-          </div>
-        ))}
+        <BadgeList cats={visibleCategories} />
+
+        <AnimatePresence>
+          {expanded && (
+            <motion.div
+              className="space-y-4"
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: "auto" }}
+              exit={{ opacity: 0, height: 0 }}
+              transition={{ duration: 0.3, ease: "easeInOut" }}
+            >
+              <BadgeList cats={hiddenCategories} startDelay={0.05} />
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
     </section>
   );

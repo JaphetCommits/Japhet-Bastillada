@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 
-const projects = [
+const allProjects = [
   {
     name: "TimeGym",
     desc: "RFID-based gym management system",
@@ -30,71 +30,117 @@ const projects = [
     tag: "ai · productivity",
     detail: "Uses LLM-based reasoning to auto-generate optimized class schedules for universities, resolving conflicts across faculty availability, room capacity, and course prerequisites.",
   },
+  {
+    name: "PocketLedger",
+    desc: "Personal finance tracker for freelancers",
+    url: "pocketledger.app",
+    tag: "finance · web",
+    detail: "A lightweight budgeting and invoicing tool built for freelancers. Tracks income, expenses, and auto-generates professional PDF invoices using React and Supabase.",
+  },
+  {
+    name: "FormFlux",
+    desc: "Drag-and-drop form builder with analytics",
+    url: "formflux.io",
+    tag: "saas · web",
+    detail: "A no-code form builder with conditional logic, multi-step flows, response analytics, and webhook integrations. Built with Vue.js and a custom Node.js backend.",
+  },
+  {
+    name: "CampusPass",
+    desc: "Digital visitor & student ID management",
+    url: "campuspass.ph",
+    tag: "education · mobile",
+    detail: "A React Native mobile app for schools to manage campus visitor logs, student IDs, and gate access via QR codes — deployed across 5 schools in Mindanao.",
+  },
+  {
+    name: "NotiFlow",
+    desc: "Multi-channel notification orchestration",
+    url: "notiflow.dev",
+    tag: "api · saas",
+    detail: "A developer-facing notification API that routes messages across SMS, email, push, and in-app channels with smart fallback logic and delivery analytics.",
+  },
 ];
+
+const INITIAL_COUNT = 4;
 
 export default function RecentProjects() {
   const [active, setActive] = useState<number | null>(null);
+  const [showAll, setShowAll] = useState(false);
+
+  const displayed = showAll ? allProjects : allProjects.slice(0, INITIAL_COUNT);
 
   return (
     <section className="p-5">
       <div className="flex items-center justify-between mb-4">
         <h2 className="section-title">Recent Projects</h2>
-        <a href="#" className="view-all-link">
-          View All
-          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-            <path d="M5 12h14M12 5l7 7-7 7"/>
-          </svg>
-        </a>
+        <button
+          onClick={() => setShowAll((v) => !v)}
+          className="view-all-link flex items-center gap-1"
+        >
+          {showAll ? "Show Less" : "View All"}
+          <motion.svg
+            width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"
+            animate={{ rotate: showAll ? 180 : 0 }}
+            transition={{ duration: 0.2 }}
+          >
+            <path d="M6 9l6 6 6-6"/>
+          </motion.svg>
+        </button>
       </div>
-      <div className="grid grid-cols-2 gap-2.5">
-        {projects.map((proj, i) => {
-          const isOpen = active === i;
-          return (
-            <motion.div
-              key={proj.name}
-              className="project-card cursor-pointer"
-              onClick={() => setActive(isOpen ? null : i)}
-              whileHover={{ borderColor: "#555" }}
-              whileTap={{ scale: 0.98 }}
-              layout
-              transition={{ layout: { duration: 0.25 } }}
-            >
-              <div className="flex items-start justify-between gap-1">
-                <h3 className="text-[13px] font-semibold text-[#e8e8e8] mb-1">{proj.name}</h3>
-                <motion.svg
-                  width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#555" strokeWidth="2.5"
-                  className="flex-shrink-0 mt-0.5"
-                  animate={{ rotate: isOpen ? 45 : 0 }}
-                  transition={{ duration: 0.2 }}
-                >
-                  <path d="M12 5v14M5 12h14"/>
-                </motion.svg>
-              </div>
-              <p className="text-[11px] text-[#888] leading-relaxed mb-2">{proj.desc}</p>
-              <span className="text-[10px] text-[#666] font-mono">{proj.url}</span>
-              <div className="mt-2">
-                <span className="text-[10px] text-[#777] px-2 py-0.5" style={{ background: "#1a1a1a", border: "1px solid #2a2a2a" }}>
-                  {proj.tag}
-                </span>
-              </div>
-              <AnimatePresence>
-                {isOpen && (
-                  <motion.p
-                    className="text-[11px] text-[#999] leading-relaxed mt-3 pt-3"
-                    style={{ borderTop: "1px solid #2a2a2a" }}
-                    initial={{ opacity: 0, height: 0 }}
-                    animate={{ opacity: 1, height: "auto" }}
-                    exit={{ opacity: 0, height: 0 }}
-                    transition={{ duration: 0.22 }}
+
+      <motion.div className="grid grid-cols-2 gap-2.5" layout>
+        <AnimatePresence mode="popLayout">
+          {displayed.map((proj, i) => {
+            const isOpen = active === i;
+            return (
+              <motion.div
+                key={proj.name}
+                className="project-card cursor-pointer"
+                onClick={() => setActive(isOpen ? null : i)}
+                whileHover={{ borderColor: "#555" }}
+                whileTap={{ scale: 0.98 }}
+                layout
+                initial={{ opacity: 0, scale: 0.95 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.95 }}
+                transition={{ duration: 0.22, delay: i >= INITIAL_COUNT ? (i - INITIAL_COUNT) * 0.05 : 0 }}
+              >
+                <div className="flex items-start justify-between gap-1">
+                  <h3 className="text-[13px] font-semibold text-[#e8e8e8] mb-1">{proj.name}</h3>
+                  <motion.svg
+                    width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#555" strokeWidth="2.5"
+                    className="flex-shrink-0 mt-0.5"
+                    animate={{ rotate: isOpen ? 45 : 0 }}
+                    transition={{ duration: 0.2 }}
                   >
-                    {proj.detail}
-                  </motion.p>
-                )}
-              </AnimatePresence>
-            </motion.div>
-          );
-        })}
-      </div>
+                    <path d="M12 5v14M5 12h14"/>
+                  </motion.svg>
+                </div>
+                <p className="text-[11px] text-[#888] leading-relaxed mb-2">{proj.desc}</p>
+                <span className="text-[10px] text-[#666] font-mono">{proj.url}</span>
+                <div className="mt-2">
+                  <span className="text-[10px] text-[#777] px-2 py-0.5" style={{ background: "#1a1a1a", border: "1px solid #2a2a2a" }}>
+                    {proj.tag}
+                  </span>
+                </div>
+                <AnimatePresence>
+                  {isOpen && (
+                    <motion.p
+                      className="text-[11px] text-[#999] leading-relaxed mt-3 pt-3"
+                      style={{ borderTop: "1px solid #2a2a2a" }}
+                      initial={{ opacity: 0, height: 0 }}
+                      animate={{ opacity: 1, height: "auto" }}
+                      exit={{ opacity: 0, height: 0 }}
+                      transition={{ duration: 0.22 }}
+                    >
+                      {proj.detail}
+                    </motion.p>
+                  )}
+                </AnimatePresence>
+              </motion.div>
+            );
+          })}
+        </AnimatePresence>
+      </motion.div>
     </section>
   );
 }

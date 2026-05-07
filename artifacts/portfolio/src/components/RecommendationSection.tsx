@@ -20,6 +20,30 @@ const recommendations = [
     role: "Product Manager, StartupPH",
     initials: "RC",
   },
+  {
+    quote: "I've worked with many developers, but Japhet stands out for his ability to deliver clean, well-structured code under tight deadlines. He's a true professional and a great teammate.",
+    name: "Lena Villanueva",
+    role: "CTO, Bluewind Asia",
+    initials: "LV",
+  },
+  {
+    quote: "Japhet built our entire internal tooling suite from scratch in just three weeks. What impressed me most was not just the speed, but the quality and foresight in the architecture.",
+    name: "Carlos Reyes",
+    role: "Engineering Manager, GCM",
+    initials: "CR",
+  },
+  {
+    quote: "As a mentor, Japhet is exceptional. He has the rare ability to break down complex topics and make them feel approachable. He genuinely invests in the growth of the people around him.",
+    name: "Bea Omandam",
+    role: "Software Engineer, Core Technology",
+    initials: "BO",
+  },
+  {
+    quote: "Japhet's work on our AI scheduling system exceeded every benchmark we set. He brought ideas we hadn't even considered and executed them flawlessly.",
+    name: "Dr. Rodel Fuentes",
+    role: "Academic Director, University of San Carlos",
+    initials: "RF",
+  },
 ];
 
 export default function RecommendationSection() {
@@ -31,21 +55,34 @@ export default function RecommendationSection() {
     setCurrent(i);
   }
 
+  function prev() {
+    const i = (current - 1 + recommendations.length) % recommendations.length;
+    go(i);
+  }
+
+  function next() {
+    const i = (current + 1) % recommendations.length;
+    go(i);
+  }
+
   const rec = recommendations[current];
 
   return (
     <section className="p-5">
-      <h2 className="section-title mb-4">Recommendations</h2>
+      <div className="flex items-center justify-between mb-4">
+        <h2 className="section-title">Recommendations</h2>
+        <span className="text-[11px] text-[#555]">{current + 1} / {recommendations.length}</span>
+      </div>
 
-      <div className="min-h-[120px] relative overflow-hidden">
+      <div className="min-h-[130px] relative overflow-hidden">
         <AnimatePresence mode="wait" custom={dir}>
           <motion.div
             key={current}
             custom={dir}
-            initial={{ opacity: 0, x: dir * 30 }}
+            initial={{ opacity: 0, x: dir * 40 }}
             animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: dir * -30 }}
-            transition={{ duration: 0.3, ease: "easeInOut" }}
+            exit={{ opacity: 0, x: dir * -40 }}
+            transition={{ duration: 0.28, ease: "easeInOut" }}
           >
             <blockquote className="text-[13px] text-[#aaa] leading-[1.8] mb-4 italic">
               <span className="text-[#555] text-lg mr-1">"</span>
@@ -68,17 +105,44 @@ export default function RecommendationSection() {
         </AnimatePresence>
       </div>
 
-      <div className="flex items-center gap-1.5 mt-4">
-        {recommendations.map((_, i) => (
+      <div className="flex items-center justify-between mt-4">
+        <div className="flex items-center gap-1.5">
+          {recommendations.map((_, i) => (
+            <motion.button
+              key={i}
+              onClick={() => go(i)}
+              className="h-[3px]"
+              animate={{ width: i === current ? 16 : 4, background: i === current ? "#888" : "#2a2a2a" }}
+              transition={{ duration: 0.2 }}
+              whileHover={{ background: "#aaa" }}
+            />
+          ))}
+        </div>
+
+        <div className="flex items-center gap-1.5">
           <motion.button
-            key={i}
-            onClick={() => go(i)}
-            className="h-[3px]"
-            animate={{ width: i === current ? 16 : 4, background: i === current ? "#888" : "#2a2a2a" }}
-            transition={{ duration: 0.2 }}
-            whileHover={{ background: "#aaa" }}
-          />
-        ))}
+            onClick={prev}
+            className="w-6 h-6 flex items-center justify-center text-[#555] hover:text-[#ccc] transition-colors"
+            style={{ border: "1px solid #2a2a2a", background: "#1a1a1a" }}
+            whileHover={{ borderColor: "#555" }}
+            whileTap={{ scale: 0.9 }}
+          >
+            <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+              <path d="M19 12H5M12 5l-7 7 7 7"/>
+            </svg>
+          </motion.button>
+          <motion.button
+            onClick={next}
+            className="w-6 h-6 flex items-center justify-center text-[#555] hover:text-[#ccc] transition-colors"
+            style={{ border: "1px solid #2a2a2a", background: "#1a1a1a" }}
+            whileHover={{ borderColor: "#555" }}
+            whileTap={{ scale: 0.9 }}
+          >
+            <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+              <path d="M5 12h14M12 5l7 7-7 7"/>
+            </svg>
+          </motion.button>
+        </div>
       </div>
     </section>
   );
