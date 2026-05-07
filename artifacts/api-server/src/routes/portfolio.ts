@@ -85,14 +85,18 @@ async function seedIfEmpty() {
   );
 }
 
-router.get("/profile", async (req, res) => {
+router.get("/profile", async (req, res): Promise<void> => {
   if (!isMongoConnected()) {
-    return res.json(STATIC_PROFILE);
+    res.json(STATIC_PROFILE);
+    return;
   }
   try {
     await seedIfEmpty();
     const profile = await Profile.findOne().lean();
-    if (!profile) return res.status(404).json({ error: "Profile not found" });
+    if (!profile) {
+      res.status(404).json({ error: "Profile not found" });
+      return;
+    }
     res.json(profile);
   } catch (err) {
     req.log.error({ err }, "Failed to fetch profile");
@@ -100,9 +104,10 @@ router.get("/profile", async (req, res) => {
   }
 });
 
-router.get("/techstack", async (req, res) => {
+router.get("/techstack", async (req, res): Promise<void> => {
   if (!isMongoConnected()) {
-    return res.json(STATIC_TECH_STACK);
+    res.json(STATIC_TECH_STACK);
+    return;
   }
   try {
     const techStack = await TechStack.find().sort({ order: 1 }).lean();
@@ -113,13 +118,14 @@ router.get("/techstack", async (req, res) => {
   }
 });
 
-router.get("/projects", async (req, res) => {
+router.get("/projects", async (req, res): Promise<void> => {
   if (!isMongoConnected()) {
     const featured = req.query["featured"];
     const result = featured !== undefined
       ? STATIC_PROJECTS.filter((p) => String(p.featured) === featured)
       : STATIC_PROJECTS;
-    return res.json(result);
+    res.json(result);
+    return;
   }
   try {
     const filter: Record<string, unknown> = {};
@@ -134,9 +140,10 @@ router.get("/projects", async (req, res) => {
   }
 });
 
-router.get("/experience", async (req, res) => {
+router.get("/experience", async (req, res): Promise<void> => {
   if (!isMongoConnected()) {
-    return res.json(STATIC_EXPERIENCE);
+    res.json(STATIC_EXPERIENCE);
+    return;
   }
   try {
     const experience = await Experience.find().sort({ order: 1 }).lean();
