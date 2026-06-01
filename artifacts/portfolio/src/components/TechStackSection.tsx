@@ -40,17 +40,26 @@ function BadgeList({ cats, startDelay = 0 }: { cats: typeof visibleCategories; s
     <>
       {cats.map((cat, ci) => (
         <div key={cat.name}>
-          <p className="text-[11px] font-medium text-[#666] mb-2 uppercase tracking-wide">{cat.name}</p>
-          <div className="flex flex-wrap gap-1.5">
+          <p className="text-[11px] font-medium text-white/40 mb-2.5 uppercase tracking-wider">{cat.name}</p>
+          <div className="flex flex-wrap gap-2">
             {cat.skills.map((name, si) => (
               <motion.span
                 key={name}
-                className="inline-flex items-center text-[11px] font-medium px-2.5 py-1 text-[#c0c0c0] cursor-default"
-                style={{ background: "linear-gradient(135deg, #242424, #181818)", border: "1px solid #333" }}
+                className="inline-flex items-center text-[11px] font-medium px-3 py-1.5 text-white/70 cursor-default rounded-[6px]"
+                style={{ 
+                  background: "rgba(255, 255, 255, 0.04)", 
+                  border: "1px solid rgba(255, 255, 255, 0.08)",
+                  backdropFilter: "blur(10px)"
+                }}
                 initial={{ opacity: 0, scale: 0.85 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ delay: startDelay + ci * 0.06 + si * 0.03, duration: 0.22 }}
-                whileHover={{ scale: 1.08, color: "#ffffff", borderColor: "#555" }}
+                whileHover={{ 
+                  scale: 1.05, 
+                  color: "#ffffff", 
+                  borderColor: "rgba(255, 255, 255, 0.2)",
+                  background: "rgba(255, 255, 255, 0.08)"
+                }}
                 whileTap={{ scale: 0.95 }}
               >
                 {name}
