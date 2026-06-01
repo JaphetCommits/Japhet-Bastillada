@@ -52,10 +52,7 @@ export default function ProfileHeader() {
             </h1>
             <span
               className="w-[16px] h-[16px] flex items-center justify-center flex-shrink-0"
-              style={{ 
-                background: "#ffffff", 
-                boxShadow: "0 0 12px rgba(255, 255, 255, 0.3)"
-              }}
+              style={{ background: "#ffffff" }}
             >
               <svg width="9" height="9" viewBox="0 0 10 10" fill="none">
                 <path d="M2 5l2.5 2.5L8 3" stroke="#000" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
@@ -97,11 +94,8 @@ export default function ProfileHeader() {
           </div>
           <motion.span
             className="inline-flex items-center gap-1.5 text-[11px] font-medium text-black px-3 py-1"
-            style={{ 
-              background: "#ffffff",
-              boxShadow: "0 2px 12px rgba(255, 255, 255, 0.15)"
-            }}
-            whileHover={{ scale: 1.03, boxShadow: "0 4px 20px rgba(255, 255, 255, 0.25)" }}
+            style={{ background: "#ffffff" }}
+            whileHover={{ scale: 1.03 }}
           >
             <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
               <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
