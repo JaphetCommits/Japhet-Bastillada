@@ -177,10 +177,9 @@
 .exp-ladder-box {
   width: 10px;
   height: 10px;
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: #050505;
   flex-shrink: 0;
-  margin-left: 3px;
   transition: all 0.2s ease;
   border-radius: 0;
   position: relative;
@@ -190,7 +189,6 @@
 .exp-row:hover .exp-ladder-box {
   background: #ffffff;
   border-color: #ffffff;
-  box-shadow: 0 0 8px rgba(255, 255, 255, 0.5);
 }
 
 /* ---------- cert icon ---------- */
