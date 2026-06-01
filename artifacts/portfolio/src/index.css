@@ -11,6 +11,8 @@
   --color-card-foreground: hsl(var(--card-foreground));
   --color-muted: hsl(var(--muted));
   --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
   --font-sans: var(--app-font-sans);
   --radius-sm: 0px;
   --radius-md: 0px;
@@ -18,13 +20,15 @@
 }
 
 :root {
-  --background: 0 0% 0%;
-  --foreground: 0 0% 90%;
-  --border: 0 0% 14%;
-  --card: 0 0% 7%;
-  --card-foreground: 0 0% 90%;
-  --muted: 0 0% 10%;
-  --muted-foreground: 0 0% 40%;
+  --background: 0 0% 2%;
+  --foreground: 0 0% 95%;
+  --border: 0 0% 12%;
+  --card: 0 0% 4%;
+  --card-foreground: 0 0% 95%;
+  --muted: 0 0% 8%;
+  --muted-foreground: 0 0% 55%;
+  --accent: 0 0% 100%;
+  --accent-foreground: 0 0% 0%;
   --app-font-sans: 'Inter', sans-serif;
   --radius: 0px;
 }
@@ -32,22 +36,27 @@
 @layer base {
   * {
     @apply border-border box-border;
-    border-radius: 0 !important;
   }
   body {
     @apply text-foreground font-sans antialiased;
-    background: #000000;
+    background: #050505;
     min-height: 100vh;
   }
 }
 
 /* ---------- card ---------- */
 .section-card {
-  background: linear-gradient(145deg, #2a2a2a 0%, #1a1a1a 40%, #111111 100%);
-  border: 1px solid #2e2e2e;
-  border-radius: 0 !important;
+  background: rgba(10, 10, 10, 0.8);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 0;
   overflow: hidden;
   position: relative;
+  box-shadow: 
+    0 0 0 1px rgba(255, 255, 255, 0.02),
+    0 4px 24px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.03);
 }
 
 .section-card::before {
@@ -57,103 +66,122 @@
   left: 0;
   right: 0;
   height: 1px;
-  background: linear-gradient(90deg, transparent, #4d4d4d, transparent);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.08), transparent);
   pointer-events: none;
 }
 
 /* ---------- header card ---------- */
 .profile-header-bg {
-  background: linear-gradient(135deg, #3a3a3a 0%, #282828 30%, #181818 65%, #0d0d0d 100%);
+  background: linear-gradient(135deg, rgba(20, 20, 20, 0.9) 0%, rgba(10, 10, 10, 0.95) 100%);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
   position: relative;
   overflow: hidden;
-  border-radius: 0 !important;
-  border: 1px solid #333333;
+  border-radius: 0;
+  border: 1px solid rgba(255, 255, 255, 0.06);
 }
 
 .profile-header-bg::before {
   content: '';
   position: absolute;
-  top: -40px;
-  left: -40px;
-  width: 280px;
-  height: 280px;
-  background: radial-gradient(circle, rgba(80,80,80,0.25) 0%, transparent 70%);
+  top: -100px;
+  left: -100px;
+  width: 350px;
+  height: 350px;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.03) 0%, transparent 70%);
   pointer-events: none;
 }
 
 .profile-header-bg::after {
   content: '';
   position: absolute;
-  bottom: -40px;
-  right: -40px;
-  width: 200px;
-  height: 200px;
-  background: radial-gradient(circle, rgba(60,60,60,0.18) 0%, transparent 70%);
+  bottom: -60px;
+  right: -60px;
+  width: 250px;
+  height: 250px;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.02) 0%, transparent 70%);
   pointer-events: none;
 }
 
 /* ---------- text ---------- */
 .section-title {
-  font-size: 0.875rem;
+  font-size: 0.8rem;
   font-weight: 600;
-  color: #f0f0f0;
+  color: #ffffff;
   display: flex;
   align-items: center;
   gap: 8px;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
 }
 
 .view-all-link {
   font-size: 0.7rem;
-  color: #888;
+  color: rgba(255, 255, 255, 0.4);
   display: inline-flex;
   align-items: center;
-  gap: 3px;
-  transition: color 0.15s;
+  gap: 4px;
+  transition: all 0.2s ease;
+  font-weight: 500;
 }
-.view-all-link:hover { color: #ccc; }
+.view-all-link:hover { 
+  color: rgba(255, 255, 255, 0.9);
+}
 
 /* ---------- role tags ---------- */
 .gradient-tag {
-  background: linear-gradient(135deg, #2e2e2e 0%, #1a1a1a 100%);
-  border: 1px solid #3a3a3a;
-  color: #cccccc;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.8);
   font-size: 0.72rem;
-  padding: 3px 10px;
-  border-radius: 0 !important;
+  padding: 4px 12px;
+  border-radius: 0;
   font-weight: 500;
+  backdrop-filter: blur(10px);
+  transition: all 0.2s ease;
+}
+
+.gradient-tag:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.15);
 }
 
 /* ---------- experience ---------- */
 .exp-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50% !important;
-  background: #333;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
   flex-shrink: 0;
   margin-top: 4px;
-  border: 1px solid #444;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  transition: all 0.2s ease;
 }
 
 .exp-dot.active {
-  background: linear-gradient(135deg, #4d4d4d, #2a2a2a);
-  border-color: #666;
-  box-shadow: 0 0 5px rgba(100,100,100,0.4);
+  background: #ffffff;
+  border-color: #ffffff;
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.4);
 }
 
 /* ---------- experience rows ---------- */
 .exp-row {
   cursor: default;
+  transition: all 0.2s ease;
+}
+
+.exp-row:hover {
+  background: rgba(255, 255, 255, 0.02);
 }
 
 .exp-ladder-box {
-  width: 8px;
-  height: 8px;
-  border: 1px solid #3a3a3a;
-  background: #111;
+  width: 10px;
+  height: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: #050505;
   flex-shrink: 0;
-  margin-left: 3px;
-  transition: background 0.15s, border-color 0.15s;
-  border-radius: 0 !important;
+  transition: all 0.2s ease;
+  border-radius: 0;
   position: relative;
   z-index: 1;
 }
@@ -165,29 +193,125 @@
 
 /* ---------- cert icon ---------- */
 .cert-icon {
-  width: 30px;
-  height: 30px;
-  border-radius: 0 !important;
-  background: linear-gradient(135deg, #2e2e2e, #1a1a1a);
-  border: 1px solid #333;
+  width: 32px;
+  height: 32px;
+  border-radius: 0;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
   font-size: 14px;
-  filter: grayscale(1);
+  filter: grayscale(1) brightness(0.9);
+  transition: all 0.2s ease;
+}
+
+.cert-icon:hover {
+  filter: grayscale(0);
+  background: rgba(255, 255, 255, 0.08);
 }
 
 /* ---------- project card ---------- */
 .project-card {
-  background: linear-gradient(145deg, #1e1e1e 0%, #141414 100%);
-  border: 1px solid #2a2a2a;
-  border-radius: 0 !important;
-  padding: 12px;
-  transition: border-color 0.15s, background 0.15s;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 0;
+  padding: 14px;
+  transition: all 0.25s ease;
   display: block;
+  position: relative;
+  overflow: hidden;
 }
+
+.project-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.03) 0%, transparent 50%);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
 .project-card:hover {
-  border-color: #444;
-  background: linear-gradient(145deg, #252525 0%, #1a1a1a 100%);
+  border-color: rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.04);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+
+.project-card:hover::before {
+  opacity: 1;
+}
+
+/* ---------- modern button styles ---------- */
+.modern-btn {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 0;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.75rem;
+  font-weight: 500;
+  padding: 8px 14px;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.modern-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.modern-btn-primary {
+  background: #ffffff;
+  border: 1px solid #ffffff;
+  color: #000000;
+}
+
+.modern-btn-primary:hover {
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 4px 16px rgba(255, 255, 255, 0.2);
+}
+
+/* ---------- skill badge ---------- */
+.skill-badge {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 0;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.7rem;
+  font-weight: 500;
+  padding: 6px 12px;
+  transition: all 0.2s ease;
+  backdrop-filter: blur(10px);
+}
+
+.skill-badge:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  transform: scale(1.05);
+}
+
+/* ---------- subtle glow effects ---------- */
+.glow-accent {
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.1);
+}
+
+/* ---------- noise texture overlay ---------- */
+.noise-overlay::after {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0.015;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  z-index: 9999;
 }

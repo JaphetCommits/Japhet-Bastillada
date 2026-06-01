@@ -87,7 +87,7 @@ export default function RecentProjects() {
         </button>
       </div>
 
-      <motion.div className="grid grid-cols-2 gap-2.5" layout>
+      <motion.div className="grid grid-cols-2 gap-3" layout>
         <AnimatePresence mode="popLayout">
           {displayed.map((proj, i) => {
             const isOpen = active === i;
@@ -96,7 +96,7 @@ export default function RecentProjects() {
                 key={proj.name}
                 className="project-card cursor-pointer"
                 onClick={() => setActive(isOpen ? null : i)}
-                whileHover={{ borderColor: "#555" }}
+                whileHover={{ borderColor: "rgba(255, 255, 255, 0.15)" }}
                 whileTap={{ scale: 0.98 }}
                 layout
                 initial={{ opacity: 0, scale: 0.95 }}
@@ -105,28 +105,34 @@ export default function RecentProjects() {
                 transition={{ duration: 0.22, delay: i >= INITIAL_COUNT ? (i - INITIAL_COUNT) * 0.05 : 0 }}
               >
                 <div className="flex items-start justify-between gap-1">
-                  <h3 className="text-[13px] font-semibold text-[#e8e8e8] mb-1">{proj.name}</h3>
+                  <h3 className="text-[13px] font-semibold text-white mb-1">{proj.name}</h3>
                   <motion.svg
-                    width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#555" strokeWidth="2.5"
-                    className="flex-shrink-0 mt-0.5"
+                    width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"
+                    className="flex-shrink-0 mt-0.5 text-white/30"
                     animate={{ rotate: isOpen ? 45 : 0 }}
                     transition={{ duration: 0.2 }}
                   >
                     <path d="M12 5v14M5 12h14"/>
                   </motion.svg>
                 </div>
-                <p className="text-[11px] text-[#888] leading-relaxed mb-2">{proj.desc}</p>
-                <span className="text-[10px] text-[#666] font-mono">{proj.url}</span>
-                <div className="mt-2">
-                  <span className="text-[10px] text-[#777] px-2 py-0.5" style={{ background: "#1a1a1a", border: "1px solid #2a2a2a" }}>
+                <p className="text-[11px] text-white/50 leading-relaxed mb-2">{proj.desc}</p>
+                <span className="text-[10px] text-white/30 font-mono">{proj.url}</span>
+                <div className="mt-2.5">
+                  <span 
+                    className="text-[10px] text-white/60 px-2.5 py-1" 
+                    style={{ 
+                      background: "rgba(255, 255, 255, 0.04)", 
+                      border: "1px solid rgba(255, 255, 255, 0.08)" 
+                    }}
+                  >
                     {proj.tag}
                   </span>
                 </div>
                 <AnimatePresence>
                   {isOpen && (
                     <motion.p
-                      className="text-[11px] text-[#999] leading-relaxed mt-3 pt-3"
-                      style={{ borderTop: "1px solid #2a2a2a" }}
+                      className="text-[11px] text-white/50 leading-relaxed mt-3.5 pt-3.5"
+                      style={{ borderTop: "1px solid rgba(255, 255, 255, 0.06)" }}
                       initial={{ opacity: 0, height: 0 }}
                       animate={{ opacity: 1, height: "auto" }}
                       exit={{ opacity: 0, height: 0 }}

@@ -69,9 +69,9 @@ export default function RecommendationSection() {
 
   return (
     <section className="p-5">
-      <div className="flex items-center justify-between mb-4">
+      <div className="flex items-center justify-between mb-5">
         <h2 className="section-title">Recommendations</h2>
-        <span className="text-[11px] text-[#555]">{current + 1} / {recommendations.length}</span>
+        <span className="text-[11px] text-white/30 font-mono">{current + 1} / {recommendations.length}</span>
       </div>
 
       <div className="min-h-[130px] relative overflow-hidden">
@@ -84,61 +84,73 @@ export default function RecommendationSection() {
             exit={{ opacity: 0, x: dir * -40 }}
             transition={{ duration: 0.28, ease: "easeInOut" }}
           >
-            <blockquote className="text-[13px] text-[#aaa] leading-[1.8] mb-4 italic">
-              <span className="text-[#555] text-lg mr-1">"</span>
+            <blockquote className="text-[13px] text-white/60 leading-[1.85] mb-5">
+              <span className="text-white/20 text-lg mr-1">"</span>
               {rec.quote}
-              <span className="text-[#555] text-lg ml-1">"</span>
+              <span className="text-white/20 text-lg ml-1">"</span>
             </blockquote>
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-3.5">
               <div
-                className="w-8 h-8 flex items-center justify-center text-[10px] font-bold text-[#e0e0e0] flex-shrink-0"
-                style={{ background: "linear-gradient(135deg, #3a3a3a, #1e1e1e)", border: "1px solid #444" }}
+                className="w-9 h-9 flex items-center justify-center text-[10px] font-bold text-white flex-shrink-0"
+                style={{ 
+                  background: "rgba(255, 255, 255, 0.06)", 
+                  border: "1px solid rgba(255, 255, 255, 0.1)" 
+                }}
               >
                 {rec.initials}
               </div>
               <div>
-                <p className="text-[12px] font-semibold text-[#e0e0e0]">{rec.name}</p>
-                <p className="text-[11px] text-[#777]">{rec.role}</p>
+                <p className="text-[12px] font-semibold text-white">{rec.name}</p>
+                <p className="text-[11px] text-white/40">{rec.role}</p>
               </div>
             </div>
           </motion.div>
         </AnimatePresence>
       </div>
 
-      <div className="flex items-center justify-between mt-4">
-        <div className="flex items-center gap-1.5">
+      <div className="flex items-center justify-between mt-5">
+        <div className="flex items-center gap-2">
           {recommendations.map((_, i) => (
             <motion.button
               key={i}
               onClick={() => go(i)}
               className="h-[3px]"
-              animate={{ width: i === current ? 16 : 4, background: i === current ? "#888" : "#2a2a2a" }}
+              animate={{ 
+                width: i === current ? 20 : 6, 
+                background: i === current ? "#ffffff" : "rgba(255, 255, 255, 0.1)" 
+              }}
               transition={{ duration: 0.2 }}
-              whileHover={{ background: "#aaa" }}
+              whileHover={{ background: i === current ? "#ffffff" : "rgba(255, 255, 255, 0.3)" }}
             />
           ))}
         </div>
 
-        <div className="flex items-center gap-1.5">
+        <div className="flex items-center gap-2">
           <motion.button
             onClick={prev}
-            className="w-6 h-6 flex items-center justify-center text-[#555] hover:text-[#ccc] transition-colors"
-            style={{ border: "1px solid #2a2a2a", background: "#1a1a1a" }}
-            whileHover={{ borderColor: "#555" }}
+            className="w-7 h-7 flex items-center justify-center text-white/40 hover:text-white transition-all"
+            style={{ 
+              border: "1px solid rgba(255, 255, 255, 0.08)", 
+              background: "rgba(255, 255, 255, 0.03)" 
+            }}
+            whileHover={{ borderColor: "rgba(255, 255, 255, 0.2)", background: "rgba(255, 255, 255, 0.06)" }}
             whileTap={{ scale: 0.9 }}
           >
-            <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
               <path d="M19 12H5M12 5l-7 7 7 7"/>
             </svg>
           </motion.button>
           <motion.button
             onClick={next}
-            className="w-6 h-6 flex items-center justify-center text-[#555] hover:text-[#ccc] transition-colors"
-            style={{ border: "1px solid #2a2a2a", background: "#1a1a1a" }}
-            whileHover={{ borderColor: "#555" }}
+            className="w-7 h-7 flex items-center justify-center text-white/40 hover:text-white transition-all"
+            style={{ 
+              border: "1px solid rgba(255, 255, 255, 0.08)", 
+              background: "rgba(255, 255, 255, 0.03)" 
+            }}
+            whileHover={{ borderColor: "rgba(255, 255, 255, 0.2)", background: "rgba(255, 255, 255, 0.06)" }}
             whileTap={{ scale: 0.9 }}
           >
-            <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
               <path d="M5 12h14M12 5l7 7-7 7"/>
             </svg>
           </motion.button>

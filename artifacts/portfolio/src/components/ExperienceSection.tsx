@@ -56,32 +56,39 @@ export default function ExperienceSection() {
   const [expanded, setExpanded] = useState<number | null>(null);
 
   return (
-    <section className="p-4">
-      <h2 className="section-title mb-4">Experience</h2>
-      <div className="relative">
-        <div className="absolute left-[7px] top-0 bottom-0 w-px bg-[#2a2a2a]" />
-        <div className="flex flex-col">
-          {experience.map((item, i) => {
-            const isOpen = expanded === i;
-            return (
-              <motion.div
-                key={i}
-                className="exp-row group flex flex-col border-b border-[#1c1c1c] last:border-0 cursor-pointer"
-                onClick={() => setExpanded(isOpen ? null : i)}
-                initial={{ opacity: 0, x: -8 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: i * 0.04, duration: 0.3 }}
-              >
-                <div className="flex items-start gap-3 py-2.5">
-                  <div className="exp-ladder-box flex-shrink-0 mt-[3px]" />
-                  <div className="flex-1 min-w-0">
-                    <p className="text-[12px] font-semibold text-[#e0e0e0] leading-snug">{item.role}</p>
-                    <p className="text-[11px] text-[#777] mt-0.5 leading-tight">{item.company}</p>
+    <section className="p-5">
+      <h2 className="section-title mb-5">Experience</h2>
+      <div className="flex flex-col">
+        {experience.map((item, i) => {
+          const isOpen = expanded === i;
+          const isLast = i === experience.length - 1;
+          return (
+            <motion.div
+              key={i}
+              className="exp-row group flex cursor-pointer"
+              onClick={() => setExpanded(isOpen ? null : i)}
+              initial={{ opacity: 0, x: -8 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ delay: i * 0.04, duration: 0.3 }}
+            >
+              {/* Timeline column - marker with centered line */}
+              <div className="flex flex-col items-center mr-4">
+                <div className="exp-ladder-box flex-shrink-0" />
+                {!isLast && <div className="w-px flex-1 bg-white/10 min-h-[20px]" />}
+              </div>
+
+              {/* Content column */}
+              <div className="flex-1 min-w-0 pb-4">
+                <div className="flex items-start justify-between">
+                  <div>
+                    <p className="text-[12px] font-semibold text-white leading-snug">{item.role}</p>
+                    <p className="text-[11px] text-white/40 mt-0.5 leading-tight">{item.company}</p>
                   </div>
-                  <div className="flex items-center gap-1.5 flex-shrink-0 mt-0.5">
-                    <span className="text-[10px] text-[#666] font-mono">{item.year}</span>
+                  <div className="flex items-center gap-2 flex-shrink-0">
+                    <span className="text-[10px] text-white/30 font-mono">{item.year}</span>
                     <motion.svg
-                      width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="#555" strokeWidth="2.5"
+                      width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"
+                      className="text-white/30"
                       animate={{ rotate: isOpen ? 180 : 0 }}
                       transition={{ duration: 0.2 }}
                     >
@@ -99,16 +106,16 @@ export default function ExperienceSection() {
                       transition={{ duration: 0.25, ease: "easeInOut" }}
                       className="overflow-hidden"
                     >
-                      <p className="text-[11px] text-[#999] leading-relaxed pb-3 pl-[23px] pr-1">
+                      <p className="text-[11px] text-white/50 leading-relaxed pt-2">
                         {item.detail}
                       </p>
                     </motion.div>
                   )}
                 </AnimatePresence>
-              </motion.div>
-            );
-          })}
-        </div>
+              </div>
+            </motion.div>
+          );
+        })}
       </div>
     </section>
   );

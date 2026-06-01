@@ -7,10 +7,10 @@ const bios = [
 export default function AboutSection() {
   return (
     <section className="p-5">
-      <h2 className="section-title mb-4">About</h2>
-      <div className="space-y-3">
+      <h2 className="section-title mb-5">About</h2>
+      <div className="space-y-4">
         {bios.map((para, i) => (
-          <p key={i} className="text-[13px] text-[#aaa] leading-[1.75]">
+          <p key={i} className="text-[13px] text-white/60 leading-[1.8]">
             {para}
           </p>
         ))}
