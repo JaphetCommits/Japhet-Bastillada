@@ -96,7 +96,7 @@ export default function RecentProjects() {
                 key={proj.name}
                 className="project-card cursor-pointer"
                 onClick={() => setActive(isOpen ? null : i)}
-                whileHover={{ borderColor: "rgba(255, 255, 255, 0.15)" }}
+                whileHover={{ borderColor: "rgba(0, 0, 0, 0.15)" }}
                 whileTap={{ scale: 0.98 }}
                 layout
                 initial={{ opacity: 0, scale: 0.95 }}
@@ -105,24 +105,24 @@ export default function RecentProjects() {
                 transition={{ duration: 0.22, delay: i >= INITIAL_COUNT ? (i - INITIAL_COUNT) * 0.05 : 0 }}
               >
                 <div className="flex items-start justify-between gap-1">
-                  <h3 className="text-[13px] font-semibold text-white mb-1">{proj.name}</h3>
+                  <h3 className="text-[13px] font-semibold text-black dark:text-white mb-1">{proj.name}</h3>
                   <motion.svg
                     width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"
-                    className="flex-shrink-0 mt-0.5 text-white/30"
+                    className="flex-shrink-0 mt-0.5 text-black/30 dark:text-white/30"
                     animate={{ rotate: isOpen ? 45 : 0 }}
                     transition={{ duration: 0.2 }}
                   >
                     <path d="M12 5v14M5 12h14"/>
                   </motion.svg>
                 </div>
-                <p className="text-[11px] text-white/50 leading-relaxed mb-2">{proj.desc}</p>
-                <span className="text-[10px] text-white/30 font-mono">{proj.url}</span>
+                <p className="text-[11px] text-black/50 dark:text-white/50 leading-relaxed mb-2">{proj.desc}</p>
+                <span className="text-[10px] text-black/30 dark:text-white/30 font-mono">{proj.url}</span>
                 <div className="mt-2.5">
                   <span 
-                    className="text-[10px] text-white/60 px-2.5 py-1" 
+                    className="text-[10px] text-black/60 dark:text-white/60 px-2.5 py-1" 
                     style={{ 
-                      background: "rgba(255, 255, 255, 0.04)", 
-                      border: "1px solid rgba(255, 255, 255, 0.08)" 
+                      background: "rgba(0, 0, 0, 0.04)", 
+                      border: "1px solid rgba(0, 0, 0, 0.08)" 
                     }}
                   >
                     {proj.tag}
@@ -131,8 +131,8 @@ export default function RecentProjects() {
                 <AnimatePresence>
                   {isOpen && (
                     <motion.p
-                      className="text-[11px] text-white/50 leading-relaxed mt-3.5 pt-3.5"
-                      style={{ borderTop: "1px solid rgba(255, 255, 255, 0.06)" }}
+                      className="text-[11px] text-black/50 dark:text-white/50 leading-relaxed mt-3.5 pt-3.5"
+                      style={{ borderTop: "1px solid rgba(0, 0, 0, 0.06)" }}
                       initial={{ opacity: 0, height: 0 }}
                       animate={{ opacity: 1, height: "auto" }}
                       exit={{ opacity: 0, height: 0 }}

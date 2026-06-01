@@ -71,7 +71,7 @@ export default function RecommendationSection() {
     <section className="p-5">
       <div className="flex items-center justify-between mb-5">
         <h2 className="section-title">Recommendations</h2>
-        <span className="text-[11px] text-white/30 font-mono">{current + 1} / {recommendations.length}</span>
+        <span className="text-[11px] text-black/30 dark:text-white/30 font-mono">{current + 1} / {recommendations.length}</span>
       </div>
 
       <div className="min-h-[130px] relative overflow-hidden">
@@ -84,24 +84,24 @@ export default function RecommendationSection() {
             exit={{ opacity: 0, x: dir * -40 }}
             transition={{ duration: 0.28, ease: "easeInOut" }}
           >
-            <blockquote className="text-[13px] text-white/60 leading-[1.85] mb-5">
-              <span className="text-white/20 text-lg mr-1">"</span>
+            <blockquote className="text-[13px] text-black/60 dark:text-white/60 leading-[1.85] mb-5">
+              <span className="text-black/20 dark:text-white/20 text-lg mr-1">"</span>
               {rec.quote}
-              <span className="text-white/20 text-lg ml-1">"</span>
+              <span className="text-black/20 dark:text-white/20 text-lg ml-1">"</span>
             </blockquote>
             <div className="flex items-center gap-3.5">
               <div
-                className="w-9 h-9 flex items-center justify-center text-[10px] font-bold text-white flex-shrink-0"
+                className="w-9 h-9 flex items-center justify-center text-[10px] font-bold text-black dark:text-white flex-shrink-0"
                 style={{ 
-                  background: "rgba(255, 255, 255, 0.06)", 
-                  border: "1px solid rgba(255, 255, 255, 0.1)" 
+                  background: "rgba(0, 0, 0, 0.06)", 
+                  border: "1px solid rgba(0, 0, 0, 0.1)" 
                 }}
               >
                 {rec.initials}
               </div>
               <div>
-                <p className="text-[12px] font-semibold text-white">{rec.name}</p>
-                <p className="text-[11px] text-white/40">{rec.role}</p>
+                <p className="text-[12px] font-semibold text-black dark:text-white">{rec.name}</p>
+                <p className="text-[11px] text-black/40 dark:text-white/40">{rec.role}</p>
               </div>
             </div>
           </motion.div>
@@ -117,10 +117,10 @@ export default function RecommendationSection() {
               className="h-[3px]"
               animate={{ 
                 width: i === current ? 20 : 6, 
-                background: i === current ? "#ffffff" : "rgba(255, 255, 255, 0.1)" 
+                background: i === current ? "#000000" : "rgba(0, 0, 0, 0.1)" 
               }}
               transition={{ duration: 0.2 }}
-              whileHover={{ background: i === current ? "#ffffff" : "rgba(255, 255, 255, 0.3)" }}
+              whileHover={{ background: i === current ? "#000000" : "rgba(0, 0, 0, 0.3)" }}
             />
           ))}
         </div>
@@ -128,12 +128,12 @@ export default function RecommendationSection() {
         <div className="flex items-center gap-2">
           <motion.button
             onClick={prev}
-            className="w-7 h-7 flex items-center justify-center text-white/40 hover:text-white transition-all"
+            className="w-7 h-7 flex items-center justify-center text-black/40 dark:text-white/40 hover:text-black dark:hover:text-white transition-all"
             style={{ 
-              border: "1px solid rgba(255, 255, 255, 0.08)", 
-              background: "rgba(255, 255, 255, 0.03)" 
+              border: "1px solid rgba(0, 0, 0, 0.08)", 
+              background: "rgba(0, 0, 0, 0.03)" 
             }}
-            whileHover={{ borderColor: "rgba(255, 255, 255, 0.2)", background: "rgba(255, 255, 255, 0.06)" }}
+            whileHover={{ borderColor: "rgba(0, 0, 0, 0.2)", background: "rgba(0, 0, 0, 0.06)" }}
             whileTap={{ scale: 0.9 }}
           >
             <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
@@ -142,12 +142,12 @@ export default function RecommendationSection() {
           </motion.button>
           <motion.button
             onClick={next}
-            className="w-7 h-7 flex items-center justify-center text-white/40 hover:text-white transition-all"
+            className="w-7 h-7 flex items-center justify-center text-black/40 dark:text-white/40 hover:text-black dark:hover:text-white transition-all"
             style={{ 
-              border: "1px solid rgba(255, 255, 255, 0.08)", 
-              background: "rgba(255, 255, 255, 0.03)" 
+              border: "1px solid rgba(0, 0, 0, 0.08)", 
+              background: "rgba(0, 0, 0, 0.03)" 
             }}
-            whileHover={{ borderColor: "rgba(255, 255, 255, 0.2)", background: "rgba(255, 255, 255, 0.06)" }}
+            whileHover={{ borderColor: "rgba(0, 0, 0, 0.2)", background: "rgba(0, 0, 0, 0.06)" }}
             whileTap={{ scale: 0.9 }}
           >
             <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">

@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import ThemeToggle from "./ThemeToggle";
 
 const container = {
   hidden: {},
@@ -25,17 +26,14 @@ export default function ProfileHeader() {
           src="/profile.png"
           alt="Japhet Bastillada"
           className="w-full h-full object-cover object-top"
-          style={{
-            maskImage:
-              "linear-gradient(to right, black 45%, transparent 100%), linear-gradient(to bottom, transparent 0%, black 8%, black 92%, transparent 100%)",
-            maskComposite: "intersect",
-            WebkitMaskImage:
-              "linear-gradient(to right, black 45%, transparent 100%), linear-gradient(to bottom, transparent 0%, black 8%, black 92%, transparent 100%)",
-            WebkitMaskComposite: "source-in",
-            filter: "grayscale(0.1) contrast(1.08) brightness(1.02)",
-          }}
+         
         />
       </motion.div>
+
+      {/* ── Theme Toggle Button ── */}
+      <div className="absolute top-2 right-2 z-10">
+        <ThemeToggle />
+      </div>
 
       {/* ── Info ── */}
       <motion.div
@@ -47,7 +45,7 @@ export default function ProfileHeader() {
         {/* Row 1 — name + badge + phone button */}
         <motion.div variants={item} className="flex items-center justify-between mb-1">
           <div className="flex items-center gap-2">
-            <h1 className="text-[18px] font-semibold text-white leading-tight tracking-tight">
+            <h1 className="text-[18px] font-semibold text-black dark:text-white leading-tight tracking-tight">
               Japhet Bastillada
             </h1>
             <span
@@ -60,12 +58,12 @@ export default function ProfileHeader() {
             </span>
           </div>
           <motion.button
-            className="w-8 h-8 flex items-center justify-center text-white/60 hover:text-white transition-all"
+            className="w-8 h-8 flex items-center justify-center text-black/60 dark:text-white/60 hover:text-black dark:hover:text-white transition-all"
             style={{ 
-              background: "rgba(255, 255, 255, 0.05)", 
-              border: "1px solid rgba(255, 255, 255, 0.1)" 
+              background: "rgba(0, 0, 0, 0.05)", 
+              border: "1px solid rgba(0, 0, 0, 0.1)" 
             }}
-            whileHover={{ background: "rgba(255, 255, 255, 0.1)", borderColor: "rgba(255, 255, 255, 0.2)" }}
+            whileHover={{ background: "rgba(0, 0, 0, 0.1)", borderColor: "rgba(0, 0, 0, 0.2)" }}
             whileTap={{ scale: 0.95 }}
           >
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -76,10 +74,10 @@ export default function ProfileHeader() {
 
         {/* Row 2 — location */}
         <motion.div variants={item} className="flex items-center gap-1.5 mb-2.5">
-          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="text-white/40">
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="text-black/40 dark:text-white/40">
             <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
           </svg>
-          <span className="text-[11px] text-white/40">Plaridel, Misamis Occidental</span>
+          <span className="text-[11px] text-black/40 dark:text-white/40">Plaridel, Misamis Occidental</span>
         </motion.div>
 
         {/* Row 3 — roles + achievement */}
@@ -87,8 +85,8 @@ export default function ProfileHeader() {
           <div className="flex items-center">
             {["AI", "Software Engineer", "Content Creator"].map((tag, i) => (
               <span key={tag} className="flex items-center">
-                {i > 0 && <span className="text-white/30 text-[12px] mx-2">\</span>}
-                <span className="text-[12px] font-medium text-white/70">{tag}</span>
+                {i > 0 && <span className="text-black/30 dark:text-white/30 text-[12px] mx-2">\</span>}
+                <span className="text-[12px] font-medium text-black/70 dark:text-white/70">{tag}</span>
               </span>
             ))}
           </div>
@@ -127,7 +125,7 @@ export default function ProfileHeader() {
             <motion.a
               key={btn.label}
               href="#"
-              className="inline-flex items-center gap-2 text-[11px] font-medium px-4 py-2 text-white/70 bg-white/5 border border-white/10 hover:bg-white/10 hover:text-white hover:border-white/20 transition-all"
+              className="inline-flex items-center gap-2 text-[11px] font-medium px-4 py-2 text-black/70 dark:text-white/70 bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 hover:bg-black/10 dark:hover:bg-white/10 hover:text-black dark:hover:text-white hover:border-black/20 dark:hover:border-white/20 transition-all"
               whileHover={{ scale: 1.03 }}
               whileTap={{ scale: 0.97 }}
               transition={{ type: "spring", stiffness: 400, damping: 20 }}
