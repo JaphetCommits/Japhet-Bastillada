@@ -7,7 +7,6 @@ import RecommendationSection from "@/components/RecommendationSection";
 import RecentProjects from "@/components/RecentProjects";
 import RecentCertifications from "@/components/RecentCertifications";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
-import vipCard from "@/assets/vip-card.png";
 
 function RevealCard({ children, className = "", delay = 0 }: { children: React.ReactNode; className?: string; delay?: number }) {
   const { ref, isInView } = useScrollReveal();
@@ -54,21 +53,6 @@ export default function HomePage() {
           {/* Right Column (Sidebar Container) */}
           <div className="h-fit relative lg:-top-[65px]">
             <div className="flex flex-col gap-4">
-              
-              {/* VIP Membership Card Asset */}
-              <motion.div
-                initial={{ opacity: 0, y: 50 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.45, ease: "easeOut", delay: 0.05 }}
-                className="w-full overflow-hidden rounded-xl select-none"
-              >
-                <img 
-                  src={vipCard} 
-                  alt="VIP Members Only Card" 
-                  className="w-full h-auto object-cover block"
-                  draggable="false"
-                />
-              </motion.div>
               
               {/* Experience Timeline Section */}
               <RevealCard delay={0.1}>
