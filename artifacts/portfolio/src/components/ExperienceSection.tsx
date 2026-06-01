@@ -66,7 +66,7 @@ export default function ExperienceSection() {
             return (
               <motion.div
                 key={i}
-                className="exp-row group flex flex-col border-b border-white/5 last:border-0 cursor-pointer rounded-lg"
+                className="exp-row group flex flex-col border-b border-white/5 last:border-0 cursor-pointer"
                 onClick={() => setExpanded(isOpen ? null : i)}
                 initial={{ opacity: 0, x: -8 }}
                 animate={{ opacity: 1, x: 0 }}

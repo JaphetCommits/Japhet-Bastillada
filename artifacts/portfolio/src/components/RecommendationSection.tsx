@@ -91,7 +91,7 @@ export default function RecommendationSection() {
             </blockquote>
             <div className="flex items-center gap-3.5">
               <div
-                className="w-9 h-9 flex items-center justify-center text-[10px] font-bold text-white flex-shrink-0 rounded-[8px]"
+                className="w-9 h-9 flex items-center justify-center text-[10px] font-bold text-white flex-shrink-0"
                 style={{ 
                   background: "rgba(255, 255, 255, 0.06)", 
                   border: "1px solid rgba(255, 255, 255, 0.1)" 
@@ -114,7 +114,7 @@ export default function RecommendationSection() {
             <motion.button
               key={i}
               onClick={() => go(i)}
-              className="h-[3px] rounded-full"
+              className="h-[3px]"
               animate={{ 
                 width: i === current ? 20 : 6, 
                 background: i === current ? "#ffffff" : "rgba(255, 255, 255, 0.1)" 
@@ -128,7 +128,7 @@ export default function RecommendationSection() {
         <div className="flex items-center gap-2">
           <motion.button
             onClick={prev}
-            className="w-7 h-7 flex items-center justify-center text-white/40 hover:text-white transition-all rounded-[6px]"
+            className="w-7 h-7 flex items-center justify-center text-white/40 hover:text-white transition-all"
             style={{ 
               border: "1px solid rgba(255, 255, 255, 0.08)", 
               background: "rgba(255, 255, 255, 0.03)" 
@@ -142,7 +142,7 @@ export default function RecommendationSection() {
           </motion.button>
           <motion.button
             onClick={next}
-            className="w-7 h-7 flex items-center justify-center text-white/40 hover:text-white transition-all rounded-[6px]"
+            className="w-7 h-7 flex items-center justify-center text-white/40 hover:text-white transition-all"
             style={{ 
               border: "1px solid rgba(255, 255, 255, 0.08)", 
               background: "rgba(255, 255, 255, 0.03)" 

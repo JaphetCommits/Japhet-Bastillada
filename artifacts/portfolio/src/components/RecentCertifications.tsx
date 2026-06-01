@@ -22,7 +22,7 @@ export default function RecentCertifications() {
         {certs.map((cert, i) => (
           <motion.div
             key={cert.name}
-            className="flex items-center gap-3.5 cursor-default p-2 rounded-lg transition-all hover:bg-white/3"
+            className="flex items-center gap-3.5 cursor-default p-2 transition-all hover:bg-white/3"
             initial={{ opacity: 0, x: -12 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ delay: i * 0.1, duration: 0.3 }}

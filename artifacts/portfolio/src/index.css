@@ -14,9 +14,9 @@
   --color-accent: hsl(var(--accent));
   --color-accent-foreground: hsl(var(--accent-foreground));
   --font-sans: var(--app-font-sans);
-  --radius-sm: 4px;
-  --radius-md: 8px;
-  --radius-lg: 12px;
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
 }
 
 :root {
@@ -30,7 +30,7 @@
   --accent: 0 0% 100%;
   --accent-foreground: 0 0% 0%;
   --app-font-sans: 'Inter', sans-serif;
-  --radius: 8px;
+  --radius: 0px;
 }
 
 @layer base {
@@ -50,7 +50,7 @@
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   border: 1px solid rgba(255, 255, 255, 0.06);
-  border-radius: 16px;
+  border-radius: 0;
   overflow: hidden;
   position: relative;
   box-shadow: 
@@ -77,7 +77,7 @@
   -webkit-backdrop-filter: blur(20px);
   position: relative;
   overflow: hidden;
-  border-radius: 16px;
+  border-radius: 0;
   border: 1px solid rgba(255, 255, 255, 0.06);
   box-shadow: 
     0 0 0 1px rgba(255, 255, 255, 0.02),
@@ -138,7 +138,7 @@
   color: rgba(255, 255, 255, 0.8);
   font-size: 0.72rem;
   padding: 4px 12px;
-  border-radius: 6px;
+  border-radius: 0;
   font-weight: 500;
   backdrop-filter: blur(10px);
   transition: all 0.2s ease;
@@ -185,7 +185,7 @@
   flex-shrink: 0;
   margin-left: 3px;
   transition: all 0.2s ease;
-  border-radius: 2px;
+  border-radius: 0;
   position: relative;
   z-index: 1;
 }
@@ -200,7 +200,7 @@
 .cert-icon {
   width: 32px;
   height: 32px;
-  border-radius: 8px;
+  border-radius: 0;
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid rgba(255, 255, 255, 0.08);
   display: flex;
@@ -221,7 +221,7 @@
 .project-card {
   background: rgba(255, 255, 255, 0.02);
   border: 1px solid rgba(255, 255, 255, 0.06);
-  border-radius: 12px;
+  border-radius: 0;
   padding: 14px;
   transition: all 0.25s ease;
   display: block;
@@ -253,7 +253,7 @@
 .modern-btn {
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 8px;
+  border-radius: 0;
   color: rgba(255, 255, 255, 0.8);
   font-size: 0.75rem;
   font-weight: 500;
@@ -286,7 +286,7 @@
 .skill-badge {
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 6px;
+  border-radius: 0;
   color: rgba(255, 255, 255, 0.7);
   font-size: 0.7rem;
   font-weight: 500;

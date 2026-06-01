@@ -119,7 +119,7 @@ export default function RecentProjects() {
                 <span className="text-[10px] text-white/30 font-mono">{proj.url}</span>
                 <div className="mt-2.5">
                   <span 
-                    className="text-[10px] text-white/60 px-2.5 py-1 rounded-[4px]" 
+                    className="text-[10px] text-white/60 px-2.5 py-1" 
                     style={{ 
                       background: "rgba(255, 255, 255, 0.04)", 
                       border: "1px solid rgba(255, 255, 255, 0.08)" 

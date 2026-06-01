@@ -45,7 +45,7 @@ function BadgeList({ cats, startDelay = 0 }: { cats: typeof visibleCategories; s
             {cat.skills.map((name, si) => (
               <motion.span
                 key={name}
-                className="inline-flex items-center text-[11px] font-medium px-3 py-1.5 text-white/70 cursor-default rounded-[6px]"
+                className="inline-flex items-center text-[11px] font-medium px-3 py-1.5 text-white/70 cursor-default"
                 style={{ 
                   background: "rgba(255, 255, 255, 0.04)", 
                   border: "1px solid rgba(255, 255, 255, 0.08)",
