@@ -3,53 +3,75 @@ import { motion, AnimatePresence } from "framer-motion";
 
 const experience = [
   {
-    role: "AI Engineer",
-    company: "Standard Chartered",
-    year: "2025",
-    detail: "Led the development of internal AI tooling and automation pipelines, reducing manual processes by 60% across engineering teams.",
+    role: "Tech Lead",
+    company: "Student Organization",
+    year: "2026",
+    detail: "Leading a development team to architect, build, and deploy our official student organization website.",
+    type: "work"
   },
   {
-    role: "AI Ops Engineer",
-    company: "Centre of Excellence for GenAI, Cambridge",
-    year: "2025",
-    detail: "Managed deployment and monitoring of large language model infrastructure for government-facing AI applications.",
+    role: "Freelance Digital Designer & Video Editor",
+    company: "Aperture Identity Studios",
+    year: "2026",
+    detail: "Delivering high-end video production, UI/UX design via Figma, and digital branding assets for diverse client workloads.",
+    type: "work"
   },
   {
-    role: "Senior Full-Stack Developer",
-    company: "Core Technology, Cambridge",
+    role: "Student Assistant",
+    company: "Sidlak TBI",
+    year: "2026",
+    detail: "Assisted with tech operations, print management, and environmental graphics/signage design for the grand launching event.",
+    type: "work"
+  },
+  {
+    role: "Co-Founder & Lead Developer",
+    company: "TimeGym (Startup Prototype)",
+    year: "2025",
+    detail: "Architecting a gym monitoring system featuring RFID/QR-based check-ins, custom Python backend APIs, and flexible time-based membership logic.",
+    type: "project"
+  },
+  {
+    role: "BS Computer Science Student",
+    company: "University / College",
+    year: "2025",
+    detail: "Began first year of studies specializing in core software systems, system logic, and building full-stack applications with the MEVN stack.",
+    type: "education"
+  },
+  {
+    role: "Freelance Multimedia Designer",
+    company: "Self-Employed",
     year: "2024",
-    detail: "Built scalable web platforms using React and Node.js, serving over 50,000 active users across the UK and Southeast Asia.",
+    detail: "Managed independent client contracts, creating vector assets using CorelDRAW/Illustrator and executing advanced video editing workflows.",
+    type: "work"
   },
   {
-    role: "Software Engineering Lead",
-    company: "PocketDevs",
+    role: "Freelance Multimedia Designer",
+    company: "Self-Employed",
+    year: "2023",
+    detail: "Expanded freelance services to include UI/UX wireframing in Figma alongside traditional graphic design and digital assets production.",
+    type: "work"
+  },
+  {
+    role: "Freelance Multimedia Designer",
+    company: "Self-Employed",
     year: "2022",
-    detail: "Led a team of 6 engineers, mentored junior developers, and established code review practices that cut bug rates by 40%.",
+    detail: "Handled digital branding packages and promotional video editing for small businesses and independent clients.",
+    type: "work"
   },
   {
-    role: "Lead Application Developer",
-    company: "Bluewind Asia",
+    role: "Freelance Multimedia Designer",
+    company: "Self-Employed",
     year: "2021",
-    detail: "Architected and delivered enterprise-grade mobile and web applications for logistics and supply chain clients.",
+    detail: "Began managing independent client contracts, focusing on digital illustration, basic image manipulation, and video assembly.",
+    type: "work"
   },
   {
-    role: "Software Engineer",
-    company: "GCM",
+    role: "Self-Taught Developer & Designer",
+    company: "Early Beginnings",
     year: "2020",
-    detail: "Developed internal management systems and data dashboards used across multiple business units.",
-  },
-  {
-    role: "BS Information Technology",
-    company: "University of San Carlos",
-    year: "2019",
-    detail: "Graduated with honors. Thesis focused on RFID-based attendance systems for educational institutions.",
-  },
-  {
-    role: "Hello World!",
-    company: "Wrote my first line of code",
-    year: "2015",
-    detail: "Started learning programming at age 13. Built a simple calculator in Python and never looked back.",
-  },
+    detail: "Began diving into digital design (Photoshop, Illustrator) and wrote my first lines of code, sparking a passion for software automation.",
+    type: "milestone"
+  }
 ];
 
 export default function ExperienceSection() {
