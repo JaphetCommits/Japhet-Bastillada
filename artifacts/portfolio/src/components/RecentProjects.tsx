@@ -87,7 +87,7 @@ export default function RecentProjects() {
         </button>
       </div>
 
-      <motion.div className="grid grid-cols-2 gap-3" layout>
+      <motion.div className="grid grid-cols-1 sm:grid-cols-2 gap-3" layout>
         <AnimatePresence mode="popLayout">
           {displayed.map((proj, i) => {
             const isOpen = active === i;

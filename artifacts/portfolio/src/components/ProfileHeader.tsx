@@ -12,12 +12,12 @@ const item = {
 
 export default function ProfileHeader() {
   return (
-    <div className="relative flex items-center gap-0 min-h-[140px] overflow-hidden">
-
+    <div className="relative flex flex-col sm:flex-row items-center gap-4 min-h-[140px] overflow-hidden p-4">
+      
       {/* ── Photo with edge blend ── */}
       <motion.div
         className="relative flex-shrink-0"
-        style={{ width: 180, height: 180 }}
+        style={{ width: 120, height: 120 }}
         initial={{ opacity: 0, scale: 0.95 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 0.6, ease: "easeOut" }}
@@ -37,7 +37,7 @@ export default function ProfileHeader() {
 
       {/* ── Info ── */}
       <motion.div
-        className="flex-1 flex flex-col justify-center gap-0 pl-5 py-4"
+        className="flex-1 flex flex-col justify-center gap-0 pl-0 sm:pl-5 py-4 pr-12 w-full"
         variants={container}
         initial="hidden"
         animate="show"

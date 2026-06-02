@@ -26,7 +26,7 @@ function RevealCard({ children, className = "", delay = 0 }: { children: React.R
 export default function HomePage() {
   return (
     <div className="min-h-screen">
-      <div className="max-w-5xl mx-auto px-4 py-6">
+      <div className="max-w-5xl mx-auto px-3 sm:px-4 py-4 sm:py-6">
 
         {/* Profile Header Block */}
         <motion.div
@@ -39,10 +39,10 @@ export default function HomePage() {
         </motion.div>
 
         {/* Main Grid Layout */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-3 sm:gap-4 items-start">
           
           {/* Left Column (Main Content) */}
-          <div className="lg:col-span-2 flex flex-col gap-4">
+          <div className="lg:col-span-2 flex flex-col gap-3 sm:gap-4">
             <RevealCard delay={0.05}><AboutSection /></RevealCard>
             <RevealCard delay={0.1}><TechStackSection /></RevealCard>
             <RevealCard delay={0.15}><RecentProjects /></RevealCard>
@@ -52,7 +52,7 @@ export default function HomePage() {
           
           {/* Right Column (Sidebar Container) */}
           <div className="h-fit">
-            <div className="flex flex-col gap-4">
+            <div className="flex flex-col gap-3 sm:gap-4">
               
               {/* Experience Timeline Section */}
               <RevealCard delay={0.1}>
