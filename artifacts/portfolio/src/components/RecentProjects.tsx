@@ -96,7 +96,11 @@ export default function RecentProjects() {
                 key={proj.name}
                 className="project-card cursor-pointer"
                 onClick={() => setActive(isOpen ? null : i)}
-                whileHover={{ borderColor: "rgba(0, 0, 0, 0.15)" }}
+                whileHover={{ 
+                  borderColor: "hsl(var(--foreground))",
+                  backgroundColor: "hsl(var(--muted))",
+                  scale: 1.02
+                }}
                 whileTap={{ scale: 0.98 }}
                 layout
                 initial={{ opacity: 0, scale: 0.95 }}
@@ -121,8 +125,8 @@ export default function RecentProjects() {
                   <span 
                     className="text-[10px] text-black/60 dark:text-white/60 px-2.5 py-1" 
                     style={{ 
-                      background: "rgba(0, 0, 0, 0.04)", 
-                      border: "1px solid rgba(0, 0, 0, 0.08)" 
+                      background: "hsl(var(--muted))", 
+                      border: "1px solid hsl(var(--border))" 
                     }}
                   >
                     {proj.tag}
@@ -132,7 +136,7 @@ export default function RecentProjects() {
                   {isOpen && (
                     <motion.p
                       className="text-[11px] text-black/50 dark:text-white/50 leading-relaxed mt-3.5 pt-3.5"
-                      style={{ borderTop: "1px solid rgba(0, 0, 0, 0.06)" }}
+                      style={{ borderTop: "1px solid hsl(var(--border))" }}
                       initial={{ opacity: 0, height: 0 }}
                       animate={{ opacity: 1, height: "auto" }}
                       exit={{ opacity: 0, height: 0 }}

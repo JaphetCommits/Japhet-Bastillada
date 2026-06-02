@@ -51,7 +51,7 @@ export default function HomePage() {
           </div>
           
           {/* Right Column (Sidebar Container) */}
-          <div className="h-fit relative lg:-top-[65px]">
+          <div className="h-fit">
             <div className="flex flex-col gap-4">
               
               {/* Experience Timeline Section */}
