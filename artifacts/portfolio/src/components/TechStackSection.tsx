@@ -47,8 +47,8 @@ function BadgeList({ cats, startDelay = 0 }: { cats: typeof visibleCategories; s
                 key={name}
                 className="inline-flex items-center text-[11px] font-medium px-3 py-1.5 text-black/70 dark:text-white/70 cursor-default"
                 style={{ 
-                  background: "rgba(0, 0, 0, 0.04)", 
-                  border: "1px solid rgba(0, 0, 0, 0.08)",
+                  background: "hsl(var(--muted))", 
+                  border: "1px solid hsl(var(--border))",
                   backdropFilter: "blur(10px)"
                 }}
                 initial={{ opacity: 0, scale: 0.85 }}
@@ -56,9 +56,9 @@ function BadgeList({ cats, startDelay = 0 }: { cats: typeof visibleCategories; s
                 transition={{ delay: startDelay + ci * 0.06 + si * 0.03, duration: 0.22 }}
                 whileHover={{ 
                   scale: 1.05, 
-                  color: "#000000", 
-                  borderColor: "rgba(0, 0, 0, 0.2)",
-                  background: "rgba(0, 0, 0, 0.08)"
+                  color: "hsl(var(--foreground))", 
+                  borderColor: "hsl(var(--foreground))",
+                  background: "hsl(var(--accent))"
                 }}
                 whileTap={{ scale: 0.95 }}
               >
