@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import uxImage from "@/assets/ux.png";
+import viewImage from "@/assets/View.svg";
 
 interface GalleryItem {
   id: string;
@@ -31,7 +32,7 @@ const galleryItems: GalleryItem[] = [
     title: "Mobile App UI",
     category: "UI/UX",
     tags: ["Mobile", "iOS", "Android"],
-    imageUrl: uxImage,
+    imageUrl: viewImage,
     description: "Modern mobile app interface design with focus on user experience and accessibility.",
     toolstack: ["Figma", "Principle", "ProtoPie"],
     aspectRatio: "aspect-[4/5]",
