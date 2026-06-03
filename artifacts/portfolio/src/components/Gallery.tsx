@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import uxImage from "@/assets/ux.png";
 
 interface GalleryItem {
   id: string;
@@ -30,7 +31,7 @@ const galleryItems: GalleryItem[] = [
     title: "Mobile App UI",
     category: "UI/UX",
     tags: ["Mobile", "iOS", "Android"],
-    imageUrl: "/Loading Page.png",
+    imageUrl: uxImage,
     description: "Modern mobile app interface design with focus on user experience and accessibility.",
     toolstack: ["Figma", "Principle", "ProtoPie"],
     aspectRatio: "aspect-[4/5]",
@@ -40,7 +41,7 @@ const galleryItems: GalleryItem[] = [
     title: "E-commerce Dashboard",
     category: "UI/UX",
     tags: ["Dashboard", "Analytics", "Web"],
-    imageUrl: "/Loading Page.png",
+    imageUrl: uxImage,
     description: "Comprehensive analytics dashboard for e-commerce platform with real-time data visualization.",
     toolstack: ["Figma", "Chart.js", "React"],
     span: "col-span-2",
