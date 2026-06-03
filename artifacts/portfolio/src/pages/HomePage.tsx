@@ -6,6 +6,7 @@ import TechStackSection from "@/components/TechStackSection";
 import RecommendationSection from "@/components/RecommendationSection";
 import RecentProjects from "@/components/RecentProjects";
 import RecentCertifications from "@/components/RecentCertifications";
+import Gallery from "@/components/Gallery";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 
 function RevealCard({ children, className = "", delay = 0 }: { children: React.ReactNode; className?: string; delay?: number }) {
@@ -47,7 +48,8 @@ export default function HomePage() {
             <RevealCard delay={0.1}><TechStackSection /></RevealCard>
             <RevealCard delay={0.15}><RecentProjects /></RevealCard>
             <RevealCard delay={0.2}><RecentCertifications /></RevealCard>
-            <RevealCard delay={0.25}><RecommendationSection /></RevealCard>
+            <RevealCard delay={0.25}><Gallery /></RevealCard>
+            <RevealCard delay={0.3}><RecommendationSection /></RevealCard>
           </div>
           
           {/* Right Column (Sidebar Container) */}
