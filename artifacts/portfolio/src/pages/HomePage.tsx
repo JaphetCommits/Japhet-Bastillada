@@ -7,16 +7,27 @@ import RecommendationSection from "@/components/RecommendationSection";
 import RecentProjects from "@/components/RecentProjects";
 import RecentCertifications from "@/components/RecentCertifications";
 import Gallery from "@/components/Gallery";
-import { useScrollReveal } from "@/hooks/useScrollReveal";
+import { useScrollReveal, type ScrollRevealType } from "@/hooks/useScrollReveal";
 
-function RevealCard({ children, className = "", delay = 0 }: { children: React.ReactNode; className?: string; delay?: number }) {
-  const { ref, isInView } = useScrollReveal();
+function RevealCard({ 
+  children, 
+  className = "", 
+  delay = 0,
+  type = "fadeUp"
+}: { 
+  children: React.ReactNode; 
+  className?: string; 
+  delay?: number;
+  type?: ScrollRevealType;
+}) {
+  const { ref, variants } = useScrollReveal({ delay, type, once: true });
   return (
     <motion.div
       ref={ref}
       className={`section-card ${className}`}
-      initial={{ opacity: 0, y: 24 }}
-      animate={isInView ? { opacity: 1, y: 0 } : {}}
+      initial={variants.initial}
+      whileInView={variants.animate}
+      viewport={{ once: true, amount: 0.15 }}
       transition={{ duration: 0.45, ease: "easeOut", delay }}
     >
       {children}
@@ -45,11 +56,11 @@ export default function HomePage() {
           {/* Left Column (Main Content) */}
           <div className="lg:col-span-2 flex flex-col gap-3 sm:gap-4">
             <RevealCard delay={0.05}><AboutSection /></RevealCard>
-            <RevealCard delay={0.1}><TechStackSection /></RevealCard>
+            <RevealCard delay={0.1} type="scale"><TechStackSection /></RevealCard>
             <RevealCard delay={0.15}><RecentProjects /></RevealCard>
-            <RevealCard delay={0.2}><RecentCertifications /></RevealCard>
+            <RevealCard delay={0.2} type="fadeRight"><RecentCertifications /></RevealCard>
             <RevealCard delay={0.25}><Gallery /></RevealCard>
-            <RevealCard delay={0.3}><RecommendationSection /></RevealCard>
+            <RevealCard delay={0.3} type="scale"><RecommendationSection /></RevealCard>
           </div>
           
           {/* Right Column (Sidebar Container) */}
@@ -57,7 +68,7 @@ export default function HomePage() {
             <div className="flex flex-col gap-3 sm:gap-4">
               
               {/* Experience Timeline Section */}
-              <RevealCard delay={0.1}>
+              <RevealCard delay={0.1} type="fadeLeft">
                 <ExperienceSection />
               </RevealCard>
               
