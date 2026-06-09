@@ -20,27 +20,27 @@ export default function FooterSection() {
   const socialLinks = [
     { name: "LinkedIn", icon: "🔗", url: "https://linkedin.com/in/japhet" },
     { name: "GitHub", icon: "⚙️", url: "https://github.com/JaphetCommits" },
-    { name: "Instagram", icon: "📸", url: "https://instagram.com/bryllim" },
+    { name: "Instagram", icon: "📸", url: "https://instagram.com/japhet" },
   ];
 
   const contactActions = [
     {
       title: "Email",
-      description: "bryllim@gmail.com",
+      description: "japhetbas15@gmail.com",
       icon: "✉️",
-      href: "mailto:bryllim@gmail.com",
+      href: "mailto:japhetbas15@gmail.com",
     },
     {
       title: "Let's Talk",
       description: "Schedule a Call",
       icon: "📞",
-      href: "https://calendly.com/bryllim",
+      href: "https://calendly.com/japhet",
     },
     {
       title: "Blog",
       description: "Read my blog",
       icon: "📝",
-      href: "https://bryllim.dev/blog",
+      href: "https://japhet.dev/blog",
     },
   ];
 
@@ -124,7 +124,7 @@ export default function FooterSection() {
             Available for speaking at events about software development and emerging technologies.
           </p>
           <motion.a
-            href="mailto:bryllim@gmail.com"
+            href="mailto:japhetbas15@gmail.com"
             className="inline-flex items-center gap-2 text-[10px] font-medium text-black dark:text-white hover:gap-3 transition-all"
             whileHover={{ x: 2 }}
           >
