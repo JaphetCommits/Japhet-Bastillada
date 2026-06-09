@@ -2,6 +2,14 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import uxImage from "@/assets/ux.png";
 import viewImage from "@/assets/View.svg";
+import vipCardImage from "@/assets/vip-card.png";
+import one from "@/assets/image1.png";
+import two from "@/assets/image2.png";
+import three from "@/assets/image3.png";
+import four from "@/assets/image4.png";
+import five from "@/assets/image5.svg";
+import six from "@/assets/image6.png";
+import seven from "@/assets/image.png";
 
 interface GalleryItem {
   id: string;
@@ -18,12 +26,12 @@ interface GalleryItem {
 const galleryItems: GalleryItem[] = [
   {
     id: "1",
-    title: "Brand Identity System",
-    category: "Graphic Design",
-    tags: ["Branding", "Identity", "Logo"],
-    imageUrl: "/gallery/brand-identity.jpg",
-    description: "Complete brand identity system for a tech startup including logo, color palette, typography, and brand guidelines.",
-    toolstack: ["Figma", "Illustrator", "Photoshop"],
+    title: "Design System Components",
+    category: "UI/UX",
+    tags: ["Design System", "Components", "UI Kit"],
+    imageUrl: uxImage,
+    description: "Comprehensive design system with reusable components, color palettes, typography, and interaction patterns for consistent product design.",
+    toolstack: ["Figma", "Storybook", "React"],
     span: "col-span-2 row-span-2",
     aspectRatio: "aspect-square",
   },
@@ -39,33 +47,33 @@ const galleryItems: GalleryItem[] = [
   },
   {
     id: "3",
-    title: "E-commerce Dashboard",
-    category: "UI/UX",
-    tags: ["Dashboard", "Analytics", "Web"],
-    imageUrl: uxImage,
-    description: "Comprehensive analytics dashboard for e-commerce platform with real-time data visualization.",
-    toolstack: ["Figma", "Chart.js", "React"],
+    title: "VIP Card Experience",
+    category: "Graphic Design",
+    tags: ["Card Design", "Branding", "Premium"],
+    imageUrl: one,
+    description: "Luxurious VIP card design with premium finishes and exclusive member benefits presentation.",
+    toolstack: ["Figma", "Photoshop", "Illustrator"],
     span: "col-span-2",
     aspectRatio: "aspect-video",
   },
   {
     id: "4",
-    title: "Social Media Campaign",
+    title: "Grow Your Social Audience",
     category: "Graphic Design",
-    tags: ["Social", "Marketing", "Visual"],
-    imageUrl: "/gallery/social-media-campaign.jpg",
-    description: "Visual assets for social media marketing campaign across multiple platforms.",
+    tags: ["Social", "Marketing", "Campaign"],
+    imageUrl: two,
+    description: "Eye-catching social media marketing campaign design promoting audience growth with interactive social platform integration.",
     toolstack: ["Photoshop", "Illustrator", "After Effects"],
     aspectRatio: "aspect-square",
   },
   {
     id: "5",
-    title: "Product Landing Page",
-    category: "UI/UX",
-    tags: ["Landing", "Conversion", "Web"],
-    imageUrl: "/gallery/product-landing.jpg",
-    description: "High-converting landing page design with A/B testing optimized layouts.",
-    toolstack: ["Figma", "Webflow", "GSAP"],
+    title: "Creative Marketing Agency Brand",
+    category: "Graphic Design",
+    tags: ["Branding", "Marketing", "Agency"],
+    imageUrl: three,
+    description: "Bold brand identity and marketing assets for creative agency showcasing dynamic visual language and social engagement.",
+    toolstack: ["Figma", "Photoshop", "Illustrator"],
     aspectRatio: "aspect-video",
   },
   {
@@ -73,7 +81,7 @@ const galleryItems: GalleryItem[] = [
     title: "Motion Graphics Reel",
     category: "Motion",
     tags: ["Animation", "Video", "3D"],
-    imageUrl: "/gallery/motion-graphics.jpg",
+    imageUrl: four,
     description: "Showcase of motion graphics work including logo animations and visual effects.",
     toolstack: ["After Effects", "Cinema 4D", "Premiere"],
     span: "row-span-2",
@@ -84,7 +92,7 @@ const galleryItems: GalleryItem[] = [
     title: "Icon Set Design",
     category: "Graphic Design",
     tags: ["Icons", "UI", "Vector"],
-    imageUrl: "/gallery/icon-set.jpg",
+    imageUrl: seven,
     description: "Custom icon set designed for consistency across multiple applications.",
     toolstack: ["Illustrator", "Figma", "Sketch"],
     aspectRatio: "aspect-square",
@@ -94,7 +102,7 @@ const galleryItems: GalleryItem[] = [
     title: "SaaS Platform Redesign",
     category: "UI/UX",
     tags: ["SaaS", "Redesign", "Enterprise"],
-    imageUrl: "/gallery/saas-redesign.jpg",
+    imageUrl: five,
     description: "Complete redesign of enterprise SaaS platform focusing on improved user workflow.",
     toolstack: ["Figma", "Miro", "React"],
     span: "col-span-2",
