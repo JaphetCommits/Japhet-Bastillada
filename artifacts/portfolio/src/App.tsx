@@ -4,6 +4,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/not-found";
 import HomePage from "@/pages/HomePage";
 import { ThemeProvider } from "@/contexts/ThemeContext";
+import PortfolioChatbot from "@/components/Chatbot";
 
 const queryClient = new QueryClient();
 
@@ -24,6 +25,7 @@ function App() {
           <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
             <Router />
           </WouterRouter>
+          <PortfolioChatbot />
         </TooltipProvider>
       </QueryClientProvider>
     </ThemeProvider>

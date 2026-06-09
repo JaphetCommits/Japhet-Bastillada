@@ -7,7 +7,8 @@ export default function FooterSection() {
   const memberships = [
     {
       title: "Analytics & Artificial Intelligence Association of the Philippines (AAP)",
-      icon: "🏢",
+      icon: "🏢",   
+      
       url: "#",
     },
     {
