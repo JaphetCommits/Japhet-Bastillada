@@ -117,10 +117,10 @@ export default function RecommendationSection() {
               className="h-[3px]"
               animate={{ 
                 width: i === current ? 20 : 6, 
-                background: i === current ? "#000000" : "rgba(0, 0, 0, 0.1)" 
+                background: i === current ? "hsl(var(--foreground))" : "hsl(var(--border))" 
               }}
               transition={{ duration: 0.2 }}
-              whileHover={{ background: i === current ? "#000000" : "rgba(0, 0, 0, 0.3)" }}
+              whileHover={{ background: i === current ? "hsl(var(--foreground))" : "hsl(var(--muted-foreground))" }}
             />
           ))}
         </div>
@@ -128,13 +128,18 @@ export default function RecommendationSection() {
         <div className="flex items-center gap-2">
           <motion.button
             onClick={prev}
-            className="w-7 h-7 flex items-center justify-center text-black/40 dark:text-white/40 hover:text-black dark:hover:text-white transition-all"
+            className="w-7 h-7 flex items-center justify-center text-black/40 dark:text-white/40 hover:text-black dark:hover:text-white transition-all duration-300"
             style={{ 
-              border: "1px solid rgba(0, 0, 0, 0.08)", 
-              background: "rgba(0, 0, 0, 0.03)" 
+              border: "1px solid hsl(var(--border))", 
+              background: "hsl(var(--muted))" 
             }}
-            whileHover={{ borderColor: "rgba(0, 0, 0, 0.2)", background: "rgba(0, 0, 0, 0.06)" }}
-            whileTap={{ scale: 0.9 }}
+            whileHover={{ 
+              borderColor: "hsl(var(--foreground))", 
+              background: "hsl(var(--accent))",
+              scale: 1.05
+            }}
+            whileTap={{ scale: 0.95 }}
+            transition={{ duration: 0.2 }}
           >
             <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
               <path d="M19 12H5M12 5l-7 7 7 7"/>
@@ -142,13 +147,18 @@ export default function RecommendationSection() {
           </motion.button>
           <motion.button
             onClick={next}
-            className="w-7 h-7 flex items-center justify-center text-black/40 dark:text-white/40 hover:text-black dark:hover:text-white transition-all"
+            className="w-7 h-7 flex items-center justify-center text-black/40 dark:text-white/40 hover:text-black dark:hover:text-white transition-all duration-300"
             style={{ 
-              border: "1px solid rgba(0, 0, 0, 0.08)", 
-              background: "rgba(0, 0, 0, 0.03)" 
+              border: "1px solid hsl(var(--border))", 
+              background: "hsl(var(--muted))" 
             }}
-            whileHover={{ borderColor: "rgba(0, 0, 0, 0.2)", background: "rgba(0, 0, 0, 0.06)" }}
-            whileTap={{ scale: 0.9 }}
+            whileHover={{ 
+              borderColor: "hsl(var(--foreground))", 
+              background: "hsl(var(--accent))",
+              scale: 1.05
+            }}
+            whileTap={{ scale: 0.95 }}
+            transition={{ duration: 0.2 }}
           >
             <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
               <path d="M5 12h14M12 5l7 7-7 7"/>

@@ -96,7 +96,7 @@ export default function ExperienceSection() {
               {/* Timeline column - marker with centered line */}
               <div className="flex flex-col items-center mr-4">
                 <div className="exp-ladder-box flex-shrink-0" />
-                {!isLast && <div className="w-px flex-1 bg-black/10 dark:bg-white/10 min-h-[20px]" />}
+                {!isLast && <div className="w-px flex-1 bg-black/10 dark:bg-white/10 min-h-[5px]" />}
               </div>
 
               {/* Content column */}

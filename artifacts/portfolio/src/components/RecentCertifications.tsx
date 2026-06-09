@@ -22,18 +22,21 @@ export default function RecentCertifications() {
         {certs.map((cert, i) => (
           <motion.div
             key={cert.name}
-            className="flex items-center gap-3.5 cursor-default p-2 transition-all hover:bg-black/3 dark:hover:bg-white/3"
+            className="flex items-center gap-3.5 cursor-default p-2 transition-all duration-300"
             initial={{ opacity: 0, x: -12 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ delay: i * 0.1, duration: 0.3 }}
-            whileHover={{ x: 4 }}
+            whileHover={{ 
+              x: 4,
+              backgroundColor: "hsl(var(--muted))"
+            }}
           >
             <div
               className="cert-icon text-black/60 dark:text-white/60 font-bold text-[13px]"
               style={{ 
                 filter: "none",
-                background: "rgba(0, 0, 0, 0.04)",
-                border: "1px solid rgba(0, 0, 0, 0.08)"
+                background: "hsl(var(--muted))",
+                border: "1px solid hsl(var(--border))"
               }}
             >
               {cert.icon}
