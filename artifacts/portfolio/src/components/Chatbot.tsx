@@ -63,9 +63,9 @@ export default function PortfolioChatbot(): React.JSX.Element {
       {!isOpen && (
         <button 
           onClick={() => setIsOpen(true)}
-          className="bg-[hsl(var(--foreground))] text-[hsl(var(--background))] px-5 py-3 rounded-full shadow-xl hover:opacity-90 transition duration-200 flex items-center gap-2"
+          className="bg-[hsl(var(--foreground))] text-[hsl(var(--background))] px-5 py-3  shadow-xl hover:opacity-90 transition duration-200 flex items-center gap-2"
         >
-          <span>🤖</span> Ask My AI
+          <span>💬</span> Chat with Japhet
         </button>
       )}
 
@@ -76,7 +76,7 @@ export default function PortfolioChatbot(): React.JSX.Element {
           <div className="bg-[hsl(var(--foreground))] text-[hsl(var(--background))] p-4 flex justify-between items-center shadow-sm">
             <div className="flex items-center gap-2">
               <span className="w-2 h-2 rounded-full bg-[hsl(var(--background))] animate-pulse" />
-              <span className="font-medium tracking-wide text-sm">Portfolio Assistant</span>
+              <span className="font-medium tracking-wide text-sm">Japhet Assistant</span>
             </div>
             <button onClick={() => setIsOpen(false)} className="text-[hsl(var(--background))] hover:opacity-70 text-sm p-1">
               ✕
