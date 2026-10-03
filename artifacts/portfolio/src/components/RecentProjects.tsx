@@ -4,8 +4,18 @@ import { motion, AnimatePresence } from "framer-motion";
 import tabulationImg from "../assets/CCS MR. AND MS. TABULATION SYSTEM.jpg";
 import dayongImg from "../assets/PLATFORM DAYOGN.png";
 import ssgImg from "../assets/SSG VOTING SYSTEM.jpg";
+import creativesImg from "../assets/Creatives website. UI and backend.png";
 
 const allProjects = [
+  {
+    name: "Creatives Website",
+    desc: "Portfolio and Creative Agency Platform",
+    url: "creatives.web",
+    tag: "ui/ux · fullstack",
+    detail: "A full-stack portfolio platform for a creative agency, featuring a custom UI/UX design and a robust backend for managing creative assets.",
+    role: "UI/UX & Backend",
+    image: creativesImg,
+  },
   {
     name: "SSG Voting System",
     desc: "Supreme Student Government Voting Platform",
