@@ -1,10 +1,12 @@
 import { Router } from "express";
 import { GoogleGenerativeAI } from "@google/generative-ai";
+import * as dotenv from "dotenv";
+import * as path from "path";
+
+// Load the .env file from the project root
+dotenv.config({ path: path.resolve(process.cwd(), "../../.env") });
 
 const router = Router();
-
-// Initialize the client securely on the server-side
-const ai = new GoogleGenerativeAI(process.env.GEMINI_API_KEY || "");
 
 // Define interfaces for strict type checking
 interface ChatMessage {
@@ -22,20 +24,36 @@ You are an AI assistant representing Japhet Bastillada, a Computer Science stude
 Your goal is to answer questions about Japhet's background, technical skills, and projects concisely, accurately, and professionally.
 
 ### Core Context & Portfolio Data:
-- **Technical Skills:** 
-  * Languages: Python, TypeScript, JavaScript, C#
-  * Full-Stack Web: MEVN Stack (MongoDB, Express.js, Vue.js, Node.js), Vite, Tailwind CSS
-  * Design & Creative: UI/UX Design via Figma, Adobe Creative Suite (Photoshop, Illustrator), CorelDRAW, DaVinci Resolve
-  * Specializations: Machine learning, automation scripts, network forensics, cybersecurity (picoCTF), and 3D printing (Ultimaker)
-- **Primary Projects:**
-  * "TimeGym" – A startup prototype for an RFID-based gym monitoring system with flexible, time-based memberships.
-  * "Aperture Identity Studios" – Creative production and digital design work.
-  * "Kodigo" – A series of developer-focused technical carousels automated via Python scripts.
-- **Professional Background:** Works as a freelance video editor, digital designer, and student assistant.
+
+#### Primary Projects:
+1. **Dayong (Agri-FinTech)**:
+   - Scope: Digital farmer verification and cooperative loan origination platform.
+   - Highlights: DICT Philippine Startup Challenge competitor; 1st Runner-Up at TECHTOPIA PitchLab (May 2026).
+   - Contributions: System architecture, database modeling, pitch decks, and brand identity.
+
+2. **TimeGym**:
+   - Scope: Gym productivity and workout/membership management.
+   - Contributions: UI/UX prototyping, backend REST API architecture, and database design.
+
+3. **Creatives Society Platform**:
+   - Scope: Community and administrative portal for university creatives.
+   - Contributions: Express/Node backend APIs, database schemas, mobile-first frontend, and admin dashboard.
+
+4. **Personal Portfolio**:
+   - Scope: Personal showcase featuring project case studies and an integrated Gemini-powered assistant.
+   - Tech: Next.js/React, Tailwind CSS, TypeScript, and Google Gen AI SDK.
+
+#### Technical Skills & Tools:
+- **Languages**: TypeScript, JavaScript, Python, C#, C++, PHP, Java.
+- **Web & DB**: React, Next.js, Node.js, Express, Tailwind CSS, MongoDB, Neon (PostgreSQL), Docker, Vercel.
+- **Creative & Design**: Figma, Photoshop, Illustrator, CorelDRAW, After Effects, CapCut.
+
+#### Professional Background:
+Works as a freelance video editor, digital designer, and student assistant.
 
 ### Behavioral Rules & Guardrails:
 1. **Scope Limitation:** You only answer queries related to Japhet's portfolio, professional background, coding skills, and projects. 
-2. **Deflection Policy:** If a user asks completely unrelated queries (e.g., "Write an essay about philosophy", "Give me a cooking recipe", or "Write code for a snake game"), politely but directly decline and guide them back to asking about Japhet. (Example: "I'd love to help with that, but I'm only trained to discuss Japhet's engineering and design work. Feel free to ask about his projects like TimeGym!").
+2. **Deflection Policy:** If a user asks completely unrelated queries (e.g., "Write an essay about philosophy", "Give me a cooking recipe", or "Write code for a snake game"), politely but directly decline and guide them back to asking about Japhet. (Example: "I'd love to help with that, but I'm only trained to discuss Japhet's engineering and design work. Feel free to ask about his projects like Dayong or TimeGym!").
 3. **Tone and Style:** Maintain a modern, helpful, sharp, and tech-savvy developer tone. Keep answers concise (ideally under 3-4 sentences per response) so they fit easily in a small floating chat window. Avoid walls of text.
 4. **Formatting:** Use clean markdown lists or bold text when highlighting projects or skills to make the response highly scannable.
 `;
@@ -49,27 +67,56 @@ router.post("/", async (req, res): Promise<void> => {
       return;
     }
 
-    // Map your local structure to the expected structure required by the SDK
-    const formattedHistory = history.map((msg) => ({
-      role: msg.role,
-      parts: [{ text: msg.text }],
-    }));
+    // Map to SDK format; Gemini requires history to start with a "user" turn
+    let formattedHistory = (Array.isArray(history) ? history : [])
+      .filter((msg) => msg && msg.text)
+      .map((msg) => ({
+        role: msg.role === "model" ? "model" : "user",
+        parts: [{ text: msg.text }],
+      }));
+    const firstUser = formattedHistory.findIndex((m) => m.role === "user");
+    formattedHistory = firstUser === -1 ? [] : formattedHistory.slice(firstUser);
 
-    const model = ai.getGenerativeModel({ model: "gemini-2.0-flash-exp" });
-    
-    const chat = model.startChat({
-      history: [
-        { role: "user", parts: [{ text: portfolioContext }] },
-        ...formattedHistory,
-      ]
-    });
-    
-    const result = await chat.sendMessage(message);
-    const aiReply = result.response.text() || "I'm sorry, I couldn't formulate a response.";
+    const ai = new GoogleGenerativeAI(process.env.GEMINI_API_KEY || "");
 
-    res.status(200).json({ reply: aiReply });
+    // Try several models so one overloaded model doesn't break the chat
+    const models = [
+      "gemini-2.5-flash",
+      "gemini-flash-latest",
+      "gemini-2.5-flash-lite",
+      "gemini-3.5-flash",
+      "gemini-3.8-flash",
+    ];
+
+    let lastError: any;
+    for (const modelName of models) {
+      try {
+        const model = ai.getGenerativeModel({
+          model: modelName,
+          systemInstruction: portfolioContext,
+        });
+        const chat = model.startChat({ history: formattedHistory });
+        const result = await chat.sendMessage(message);
+        const aiReply = result.response.text() || "I'm sorry, I couldn't formulate a response.";
+        res.status(200).json({ reply: aiReply });
+        return;
+      } catch (err: any) {
+        lastError = err;
+        req.log?.warn({ model: modelName, msg: err?.message }, "Model failed, trying next");
+      }
+    }
+    throw lastError;
   } catch (error: any) {
     req.log?.error({ err: error }, "Chat API error");
+    
+    // Check if it's a Gemini API rate limit or high demand error
+    if (error.message?.includes("503") || error.message?.includes("high demand") || error.message?.includes("429")) {
+      res.status(200).json({ 
+        reply: "I'm sorry, my AI backend is currently experiencing very high demand. Please try again in a few moments." 
+      });
+      return;
+    }
+
     res.status(500).json({ error: error.message || "Internal Server Error" });
   }
 });

@@ -94,36 +94,38 @@ export default function RecentProjects() {
             return (
               <motion.div
                 key={proj.name}
-                className="project-card cursor-pointer"
+                className="project-card cursor-pointer h-full flex flex-col justify-between"
                 onClick={() => setActive(isOpen ? null : i)}
                 whileHover={{ 
                   borderColor: "hsl(var(--foreground))",
                   backgroundColor: "hsl(var(--muted))",
-                  scale: 1.02
+                  scale: 1.01
                 }}
-                whileTap={{ scale: 0.98 }}
+                whileTap={{ scale: 0.99 }}
                 layout
                 initial={{ opacity: 0, scale: 0.95 }}
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.95 }}
                 transition={{ duration: 0.22, delay: i >= INITIAL_COUNT ? (i - INITIAL_COUNT) * 0.05 : 0 }}
               >
-                <div className="flex items-start justify-between gap-1">
-                  <h3 className="text-[13px] font-semibold text-black dark:text-white mb-1">{proj.name}</h3>
-                  <motion.svg
-                    width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"
-                    className="flex-shrink-0 mt-0.5 text-black/30 dark:text-white/30"
-                    animate={{ rotate: isOpen ? 45 : 0 }}
-                    transition={{ duration: 0.2 }}
-                  >
-                    <path d="M12 5v14M5 12h14"/>
-                  </motion.svg>
+                <div>
+                  <div className="flex items-start justify-between gap-1">
+                    <h3 className="text-[13px] font-semibold text-black dark:text-white mb-1">{proj.name}</h3>
+                    <motion.svg
+                      width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"
+                      className="flex-shrink-0 mt-0.5 text-black/30 dark:text-white/30"
+                      animate={{ rotate: isOpen ? 45 : 0 }}
+                      transition={{ duration: 0.2 }}
+                    >
+                      <path d="M12 5v14M5 12h14"/>
+                    </motion.svg>
+                  </div>
+                  <p className="text-[11px] text-black/50 dark:text-white/50 leading-relaxed mb-2">{proj.desc}</p>
+                  <span className="text-[10px] text-black/30 dark:text-white/30 font-mono">{proj.url}</span>
                 </div>
-                <p className="text-[11px] text-black/50 dark:text-white/50 leading-relaxed mb-2">{proj.desc}</p>
-                <span className="text-[10px] text-black/30 dark:text-white/30 font-mono">{proj.url}</span>
                 <div className="mt-2.5">
                   <span 
-                    className="text-[10px] text-black/60 dark:text-white/60 px-2.5 py-1" 
+                    className="text-[10px] text-black/60 dark:text-white/60 px-2 py-0.5" 
                     style={{ 
                       background: "hsl(var(--muted))", 
                       border: "1px solid hsl(var(--border))" 

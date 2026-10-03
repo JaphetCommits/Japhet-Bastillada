@@ -1,180 +1,230 @@
 import { motion } from "framer-motion";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
+import { 
+  Building2, 
+  Briefcase, 
+  Linkedin, 
+  Github, 
+  Instagram, 
+  Mail, 
+  Phone, 
+  BookOpen, 
+  ArrowRight,
+  ArrowUpRight 
+} from "lucide-react";
 
 export default function FooterSection() {
   const { ref, variants } = useScrollReveal({ type: "fadeUp" });
 
   const memberships = [
     {
-      title: "Analytics & Artificial Intelligence Association of the Philippines (AAP)",
-      icon: "🏢",   
-      
+      title: "Analytics & AI Association of the Philippines",
+      icon: <Building2 className="w-4 h-4" />,
       url: "#",
     },
     {
       title: "Philippine Software Industry Association",
-      icon: "💼",
+      icon: <Briefcase className="w-4 h-4" />,
       url: "#",
     },
   ];
 
   const socialLinks = [
-    { name: "LinkedIn", icon: "🔗", url: "https://linkedin.com/in/japhet" },
-    { name: "GitHub", icon: "⚙️", url: "https://github.com/JaphetCommits" },
-    { name: "Instagram", icon: "📸", url: "https://instagram.com/japhet" },
+    { name: "LinkedIn", icon: <Linkedin className="w-4 h-4" />, url: "https://linkedin.com/in/japhet" },
+    { name: "GitHub", icon: <Github className="w-4 h-4" />, url: "https://github.com/JaphetCommits" },
+    { name: "Instagram", icon: <Instagram className="w-4 h-4" />, url: "https://instagram.com/japhet" },
   ];
 
   const contactActions = [
     {
       title: "Email",
       description: "japhetbas15@gmail.com",
-      icon: "✉️",
+      icon: <Mail className="w-4 h-4" />,
       href: "mailto:japhetbas15@gmail.com",
     },
     {
       title: "Let's Talk",
       description: "Schedule a Call",
-      icon: "📞",
+      icon: <Phone className="w-4 h-4" />,
       href: "https://calendly.com/japhet",
     },
     {
       title: "Blog",
       description: "Read my blog",
-      icon: "📝",
+      icon: <BookOpen className="w-4 h-4" />,
       href: "https://japhet.dev/blog",
     },
   ];
 
   return (
-    <motion.section
+    <motion.footer
       ref={ref}
-      className="p-5"
+      className="px-4 sm:px-6 py-16 sm:py-24 mt-12 border-t border-border bg-background"
       initial={variants.initial}
       whileInView={variants.animate}
       viewport={{ once: true, amount: 0.15 }}
       transition={{ duration: 0.45, ease: "easeOut" }}
     >
-      {/* Main Grid Layout - 4 Columns */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-16">
+      <div className="flex flex-col lg:flex-row justify-between gap-16 lg:gap-24 mb-16 max-w-7xl mx-auto">
         
-        {/* Column 1 - Memberships */}
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.4, delay: 0.1 }}
-        >
-          <h3 className="text-[10px] font-semibold uppercase tracking-widest text-black dark:text-white mb-4 px-0.5">
-            A member of
-          </h3>
-          <div className="space-y-3">
-            {memberships.map((member, i) => (
-              <motion.a
-                key={i}
-                href={member.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group flex items-start gap-3 text-[10px] text-black/70 dark:text-white/70 hover:text-black dark:hover:text-white transition-colors"
-                whileHover={{ x: 1 }}
-              >
-                <span className="text-base mt-0.5 flex-shrink-0 opacity-70">↗</span>
-                <span className="leading-snug group-hover:underline">{member.title}</span>
-              </motion.a>
-            ))}
-          </div>
-        </motion.div>
-
-        {/* Column 2 - Social Links */}
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.4, delay: 0.12 }}
-        >
-          <h3 className="text-[10px] font-semibold uppercase tracking-widest text-black dark:text-white mb-4 px-0.5">
-            Social Links
-          </h3>
-          <div className="space-y-3">
-            {socialLinks.map((social, i) => (
-              <motion.a
-                key={i}
-                href={social.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group flex items-center gap-3 text-[10px] text-black/70 dark:text-white/70 hover:text-black dark:hover:text-white transition-colors"
-                whileHover={{ x: 2 }}
-              >
-                <span className="text-lg flex-shrink-0">{social.icon}</span>
-                <span className="group-hover:underline">{social.name}</span>
-              </motion.a>
-            ))}
-          </div>
-        </motion.div>
-
-        {/* Column 3 - Speaking */}
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.4, delay: 0.14 }}
-        >
-          <h3 className="text-[10px] font-semibold uppercase tracking-widest text-black dark:text-white mb-4 px-0.5">
-            Speaking
-          </h3>
-          <p className="text-[10px] text-black/60 dark:text-white/60 leading-relaxed mb-4">
-            Available for speaking at events about software development and emerging technologies.
-          </p>
-          <motion.a
-            href="mailto:japhetbas15@gmail.com"
-            className="inline-flex items-center gap-2 text-[10px] font-medium text-black dark:text-white hover:gap-3 transition-all"
-            whileHover={{ x: 2 }}
+        {/* Left Side: Call to Action & Contact Cards */}
+        <div className="lg:w-7/12 flex flex-col">
+          <motion.h2 
+            className="text-4xl sm:text-6xl font-semibold tracking-tighter text-foreground mb-4"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5 }}
           >
-            <span>Get in touch</span>
-            <svg
-              width="16"
-              height="16"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              className="flex-shrink-0"
-            >
-              <path d="M5 12h14M12 5l7 7-7 7" />
-            </svg>
-          </motion.a>
-        </motion.div>
-
-        {/* Column 4 - Contact Actions */}
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.4, delay: 0.16 }}
-          className="space-y-3"
-        >
-          {contactActions.map((action, i) => (
-            <motion.a
-              key={i}
-              href={action.href}
-              className="group flex items-start justify-between gap-3 py-0.5"
-              whileHover={{ x: 2 }}
-            >
-              <div className="flex items-start gap-3 flex-1">
-                <span className="text-lg flex-shrink-0 mt-0.5">{action.icon}</span>
-                <div className="min-w-0">
-                  <p className="text-[10px] font-semibold uppercase tracking-wider text-black dark:text-white mb-0.5">
+            Let's create something <span className="text-muted-foreground italic">impactful.</span>
+          </motion.h2>
+          <motion.p 
+            className="text-sm sm:text-base text-muted-foreground max-w-md mb-8"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5, delay: 0.1 }}
+          >
+            I'm currently available for freelance projects and full-time roles. If you're looking for a developer to help bring your ideas to life, let's connect.
+          </motion.p>
+          
+          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3">
+            {contactActions.map((action, i) => (
+              <motion.a
+                key={i}
+                href={action.href}
+                className="group relative flex flex-col justify-between p-4 sm:p-5 border border-border bg-card hover:border-foreground transition-all duration-300 h-32 overflow-hidden"
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.4, delay: 0.2 + (i * 0.1) }}
+                whileHover={{ y: -2 }}
+              >
+                <div className="absolute top-0 right-0 p-4 opacity-0 group-hover:opacity-100 transform translate-x-2 -translate-y-2 group-hover:translate-x-0 group-hover:translate-y-0 transition-all duration-300">
+                   <ArrowUpRight className="w-5 h-5 text-foreground" />
+                </div>
+                <div className="text-muted-foreground group-hover:text-foreground transition-colors duration-300">
+                  {action.icon}
+                </div>
+                <div className="mt-4">
+                  <h4 className="text-[11px] font-mono font-semibold uppercase tracking-wider text-foreground mb-1">
                     {action.title}
-                  </p>
-                  <p className="text-[10px] text-black/60 dark:text-white/60 group-hover:text-black dark:group-hover:text-white transition-colors">
+                  </h4>
+                  <p className="text-[10px] font-mono text-muted-foreground truncate">
                     {action.description}
                   </p>
                 </div>
+              </motion.a>
+            ))}
+          </div>
+        </div>
+
+        {/* Right Side: Links & Info */}
+        <div className="lg:w-4/12 grid grid-cols-1 sm:grid-cols-2 gap-10">
+          
+          {/* Memberships */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.4, delay: 0.3 }}
+          >
+            <h3 className="text-[10px] font-mono font-semibold uppercase tracking-widest text-foreground mb-5 px-1 border-l-2 border-foreground">
+              Memberships
+            </h3>
+            <div className="space-y-4">
+              {memberships.map((member, i) => (
+                <motion.a
+                  key={i}
+                  href={member.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex items-start gap-3 text-xs text-muted-foreground hover:text-foreground transition-colors"
+                  whileHover={{ x: 2 }}
+                >
+                  <div className="mt-0.5 flex-shrink-0 opacity-60 group-hover:opacity-100 transition-opacity">
+                    {member.icon}
+                  </div>
+                  <span className="leading-snug group-hover:underline decoration-1 underline-offset-2">{member.title}</span>
+                </motion.a>
+              ))}
+            </div>
+          </motion.div>
+
+          {/* Socials & Speaking */}
+          <div className="flex flex-col gap-10">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.4, delay: 0.4 }}
+            >
+              <h3 className="text-[10px] font-mono font-semibold uppercase tracking-widest text-foreground mb-5 px-1 border-l-2 border-foreground">
+                Socials
+              </h3>
+              <div className="space-y-4">
+                {socialLinks.map((social, i) => (
+                  <motion.a
+                    key={i}
+                    href={social.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group flex items-center gap-3 text-xs text-muted-foreground hover:text-foreground transition-colors"
+                    whileHover={{ x: 2 }}
+                  >
+                    <div className="flex-shrink-0 opacity-60 group-hover:opacity-100 transition-opacity">
+                      {social.icon}
+                    </div>
+                    <span className="group-hover:underline decoration-1 underline-offset-2">{social.name}</span>
+                  </motion.a>
+                ))}
               </div>
-              <span className="text-lg flex-shrink-0 opacity-40 group-hover:opacity-100 transition-opacity">→</span>
-            </motion.a>
-          ))}
-        </motion.div>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.4, delay: 0.5 }}
+            >
+              <h3 className="text-[10px] font-mono font-semibold uppercase tracking-widest text-foreground mb-3 px-1 border-l-2 border-foreground">
+                Speaking
+              </h3>
+              <p className="text-[10px] font-mono text-muted-foreground leading-relaxed mb-3">
+                Available for speaking at events on software engineering & design.
+              </p>
+              <motion.a
+                href="mailto:japhetbas15@gmail.com"
+                className="inline-flex items-center gap-2 text-[10px] font-mono font-medium text-foreground hover:gap-3 transition-all group"
+              >
+                <span className="group-hover:underline decoration-1 underline-offset-2">Invite me</span>
+                <ArrowRight className="w-3.5 h-3.5 flex-shrink-0" />
+              </motion.a>
+            </motion.div>
+          </div>
+
+        </div>
       </div>
-    </motion.section>
+
+      {/* Footer Bottom Bar */}
+      <motion.div 
+        className="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-4 pt-6 border-t border-border"
+        initial={{ opacity: 0 }}
+        whileInView={{ opacity: 1 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.5, delay: 0.6 }}
+      >
+        <p className="text-[10px] font-mono uppercase tracking-widest text-muted-foreground">
+          © {new Date().getFullYear()} Japhet Bastillada.
+        </p>
+        <div className="flex items-center gap-2 text-[10px] font-mono uppercase tracking-widest text-muted-foreground">
+          <span className="relative flex h-2 w-2">
+            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+            <span className="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
+          </span>
+          Available for new opportunities
+        </div>
+      </motion.div>
+    </motion.footer>
   );
 }

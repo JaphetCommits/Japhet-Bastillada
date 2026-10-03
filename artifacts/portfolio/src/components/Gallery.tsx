@@ -2,13 +2,11 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import uxImage from "@/assets/ux.png";
 import viewImage from "@/assets/View.svg";
-import vipCardImage from "@/assets/vip-card.png";
 import one from "@/assets/image1.png";
 import two from "@/assets/image2.png";
 import three from "@/assets/image3.png";
 import four from "@/assets/image4.png";
 import five from "@/assets/image5.svg";
-import six from "@/assets/image6.png";
 import seven from "@/assets/image.png";
 
 interface GalleryItem {
@@ -19,8 +17,6 @@ interface GalleryItem {
   imageUrl: string;
   description: string;
   toolstack: string[];
-  span?: "col-span-2" | "row-span-2" | "col-span-2 row-span-2";
-  aspectRatio?: "aspect-video" | "aspect-square" | "aspect-[4/5]";
 }
 
 const galleryItems: GalleryItem[] = [
@@ -32,8 +28,6 @@ const galleryItems: GalleryItem[] = [
     imageUrl: uxImage,
     description: "Comprehensive design system with reusable components, color palettes, typography, and interaction patterns for consistent product design.",
     toolstack: ["Figma", "Storybook", "React"],
-    span: "col-span-2 row-span-2",
-    aspectRatio: "aspect-square",
   },
   {
     id: "2",
@@ -43,7 +37,6 @@ const galleryItems: GalleryItem[] = [
     imageUrl: viewImage,
     description: "Modern mobile app interface design with focus on user experience and accessibility.",
     toolstack: ["Figma", "Principle", "ProtoPie"],
-    aspectRatio: "aspect-[4/5]",
   },
   {
     id: "3",
@@ -53,8 +46,6 @@ const galleryItems: GalleryItem[] = [
     imageUrl: one,
     description: "Luxurious VIP card design with premium finishes and exclusive member benefits presentation.",
     toolstack: ["Figma", "Photoshop", "Illustrator"],
-    span: "col-span-2",
-    aspectRatio: "aspect-video",
   },
   {
     id: "4",
@@ -64,7 +55,6 @@ const galleryItems: GalleryItem[] = [
     imageUrl: two,
     description: "Eye-catching social media marketing campaign design promoting audience growth with interactive social platform integration.",
     toolstack: ["Photoshop", "Illustrator", "After Effects"],
-    aspectRatio: "aspect-square",
   },
   {
     id: "5",
@@ -74,7 +64,6 @@ const galleryItems: GalleryItem[] = [
     imageUrl: three,
     description: "Bold brand identity and marketing assets for creative agency showcasing dynamic visual language and social engagement.",
     toolstack: ["Figma", "Photoshop", "Illustrator"],
-    aspectRatio: "aspect-video",
   },
   {
     id: "6",
@@ -84,8 +73,6 @@ const galleryItems: GalleryItem[] = [
     imageUrl: four,
     description: "Showcase of motion graphics work including logo animations and visual effects.",
     toolstack: ["After Effects", "Cinema 4D", "Premiere"],
-    span: "row-span-2",
-    aspectRatio: "aspect-[4/5]",
   },
   {
     id: "7",
@@ -95,7 +82,6 @@ const galleryItems: GalleryItem[] = [
     imageUrl: seven,
     description: "Custom icon set designed for consistency across multiple applications.",
     toolstack: ["Illustrator", "Figma", "Sketch"],
-    aspectRatio: "aspect-square",
   },
   {
     id: "8",
@@ -105,191 +91,99 @@ const galleryItems: GalleryItem[] = [
     imageUrl: five,
     description: "Complete redesign of enterprise SaaS platform focusing on improved user workflow.",
     toolstack: ["Figma", "Miro", "React"],
-    span: "col-span-2",
-    aspectRatio: "aspect-video",
   },
 ];
 
 const categories = ["All", "UI/UX", "Graphic Design", "Motion"];
+const INITIAL_COUNT = 4;
 
-interface LightboxProps {
-  item: GalleryItem;
-  onClose: () => void;
-}
-
-function Lightbox({ item, onClose }: LightboxProps) {
-  return (
-    <motion.div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm"
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      onClick={onClose}
-    >
-      <motion.div
-        className="relative max-w-4xl w-full max-h-[90vh] overflow-auto bg-white dark:bg-[#0a0a0a] rounded-3xl shadow-2xl"
-        initial={{ scale: 0.9, y: 20 }}
-        animate={{ scale: 1, y: 0 }}
-        exit={{ scale: 0.9, y: 20 }}
-        onClick={(e) => e.stopPropagation()}
-      >
-        <button
-          onClick={onClose}
-          className="absolute top-4 right-4 z-10 w-10 h-10 flex items-center justify-center bg-black/50 hover:bg-black/70 text-white rounded-full transition-colors"
-        >
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-            <path d="M18 6L6 18M6 6l12 12" />
-          </svg>
-        </button>
-
-        <div className="relative">
-          <img
-            src={item.imageUrl}
-            alt={item.title}
-            className="w-full h-auto object-cover rounded-t-3xl"
-          />
-        </div>
-
-        <div className="p-6 sm:p-8">
-          <div className="flex items-start justify-between mb-4">
-            <div>
-              <span className="inline-block px-3 py-1 text-xs font-medium bg-black/5 dark:bg-white/10 text-black dark:text-white rounded-full mb-2">
-                {item.category}
-              </span>
-              <h2 className="text-2xl font-bold text-black dark:text-white">{item.title}</h2>
-            </div>
-          </div>
-
-          <p className="text-sm text-black/60 dark:text-white/60 mb-6 leading-relaxed">
-            {item.description}
-          </p>
-
-          <div className="mb-6">
-            <h3 className="text-xs font-semibold text-black dark:text-white uppercase tracking-wider mb-3">
-              Tools Used
-            </h3>
-            <div className="flex flex-wrap gap-2">
-              {item.toolstack.map((tool) => (
-                <span
-                  key={tool}
-                  className="px-3 py-1.5 text-xs font-medium text-black/70 dark:text-white/70 bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 rounded-lg"
-                >
-                  {tool}
-                </span>
-              ))}
-            </div>
-          </div>
-
-          <div className="flex flex-wrap gap-2 mb-6">
-            {item.tags.map((tag) => (
-              <span
-                key={tag}
-                className="px-3 py-1.5 text-xs font-medium text-black/50 dark:text-white/50 bg-black/3 dark:bg-white/3 rounded-lg"
-              >
-                #{tag}
-              </span>
-            ))}
-          </div>
-
-          <a
-            href="#"
-            className="inline-flex items-center gap-2 px-6 py-3 text-sm font-medium text-white bg-black dark:bg-white dark:text-black rounded-xl hover:bg-black/80 dark:hover:bg-white/90 transition-colors"
-          >
-            View Project
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-              <path d="M5 12h14M12 5l7 7-7 7" />
-            </svg>
-          </a>
-        </div>
-      </motion.div>
-    </motion.div>
-  );
-}
 
 export default function Gallery() {
   const [selectedCategory, setSelectedCategory] = useState("All");
   const [selectedItem, setSelectedItem] = useState<GalleryItem | null>(null);
+  const [showAll, setShowAll] = useState(false);
 
   const filteredItems =
     selectedCategory === "All"
       ? galleryItems
       : galleryItems.filter((item) => item.category === selectedCategory);
 
+  const displayedItems = showAll ? filteredItems : filteredItems.slice(0, INITIAL_COUNT);
+
   return (
-    <section className="p-5">
-      <div className="flex items-center justify-between mb-6">
-        <h2 className="section-title">Featured Work</h2>
+    <section className="p-4 sm:p-5">
+      {/* Section Header */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+        <div className="flex items-center gap-2">
+          <h2 className="section-title">Featured Work</h2>
+          <span className="text-[10px] font-mono text-muted-foreground px-1.5 py-0.2 border border-border">
+            {filteredItems.length}
+          </span>
+        </div>
+
+        {/* Minimal Category Tabs */}
+        <div className="flex items-center gap-1 overflow-x-auto scrollbar-none">
+          {categories.map((category) => (
+            <button
+              key={category}
+              onClick={() => {
+                setSelectedCategory(category);
+                setShowAll(false);
+              }}
+              className={`px-2.5 py-1 text-[11px] font-mono transition-colors border ${
+                selectedCategory === category
+                  ? "border-foreground bg-foreground text-background font-medium"
+                  : "border-border text-muted-foreground hover:text-foreground hover:bg-muted"
+              }`}
+            >
+              {category}
+            </button>
+          ))}
+        </div>
       </div>
 
-      {/* Filter Bar */}
-      <div className="flex flex-wrap gap-2 mb-6">
-        {categories.map((category) => (
-          <motion.button
-            key={category}
-            onClick={() => setSelectedCategory(category)}
-            className={`relative px-5 py-2.5 text-xs font-medium rounded-full transition-all duration-300 ${
-              selectedCategory === category
-                ? "text-white"
-                : "text-black/60 dark:text-white/60 hover:text-black dark:hover:text-white"
-            }`}
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-          >
-            {selectedCategory === category && (
-              <motion.div
-                className="absolute inset-0 bg-black dark:bg-white rounded-full"
-                layoutId="activeFilter"
-                transition={{ type: "spring", stiffness: 300, damping: 30 }}
-              />
-            )}
-            <span className="relative z-10">{category}</span>
-          </motion.button>
-        ))}
-      </div>
-
-      {/* Bento Grid */}
+      {/* Fixed Dimension Grid (Compact & Minimal) */}
       <motion.div
-        className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 auto-rows-[200px]"
+        className="grid grid-cols-1 sm:grid-cols-2 gap-3"
         layout
       >
         <AnimatePresence mode="popLayout">
-          {filteredItems.map((item, index) => (
+          {displayedItems.map((item, index) => (
             <motion.div
               key={item.id}
               layout
-              initial={{ opacity: 0, scale: 0.9 }}
+              initial={{ opacity: 0, scale: 0.97 }}
               animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.9 }}
-              transition={{ duration: 0.3, delay: index * 0.05 }}
-              className={`${item.span || ""} relative group cursor-pointer overflow-hidden rounded-2xl bg-black/5 dark:bg-white/5`}
+              exit={{ opacity: 0, scale: 0.97 }}
+              transition={{ duration: 0.2, delay: index * 0.03 }}
+              className="relative group cursor-pointer overflow-hidden border border-border bg-card hover:border-foreground transition-colors duration-200"
               onClick={() => setSelectedItem(item)}
             >
-              <div className={`relative w-full h-full ${item.aspectRatio || "aspect-square"}`}>
+              {/* Fixed Dimension Aspect Container */}
+              <div className="relative w-full aspect-[16/10] overflow-hidden bg-muted">
                 <img
                   src={item.imageUrl}
                   alt={item.title}
-                  className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                  className="w-full h-full object-cover transition-transform duration-300 ease-out group-hover:scale-103"
+                  loading="lazy"
                 />
 
-                {/* Hover Overlay */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 ease-out" />
+                {/* Minimal Dark Gradient Scrim */}
+                <div className="absolute inset-0 bg-gradient-to-t from-background/90 via-background/25 to-transparent opacity-80 group-hover:opacity-95 transition-opacity duration-200" />
 
-                {/* Content */}
-                <div className="absolute bottom-0 left-0 right-0 p-4 transform translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500 ease-out">
-                  <span className="inline-block px-2 py-1 text-[10px] font-medium text-white/80 bg-white/10 backdrop-blur-sm rounded mb-2">
-                    {item.category}
-                  </span>
-                  <h3 className="text-sm font-semibold text-white mb-2">{item.title}</h3>
-                  <div className="flex flex-wrap gap-1">
-                    {item.tags.slice(0, 3).map((tag) => (
-                      <span
-                        key={tag}
-                        className="text-[10px] text-white/60 bg-white/10 px-2 py-0.5 rounded"
-                      >
-                        {tag}
-                      </span>
-                    ))}
+                {/* Minimal Bottom Info Strip */}
+                <div className="absolute inset-x-0 bottom-0 p-3 flex items-end justify-between gap-2">
+                  <div className="min-w-0">
+                    <span className="text-[9px] font-mono text-muted-foreground uppercase tracking-wider block mb-0.5">
+                      {item.category}
+                    </span>
+                    <h3 className="text-[12px] font-semibold text-foreground truncate group-hover:underline decoration-1 underline-offset-2">
+                      {item.title}
+                    </h3>
                   </div>
+                  <span className="text-[11px] text-muted-foreground opacity-60 group-hover:opacity-100 group-hover:text-foreground transition-opacity shrink-0 font-mono">
+                    ↗
+                  </span>
                 </div>
               </div>
             </motion.div>
@@ -297,10 +191,112 @@ export default function Gallery() {
         </AnimatePresence>
       </motion.div>
 
-      {/* Lightbox */}
+      {/* Show More / Show Less Toggle to Keep Space */}
+      {filteredItems.length > INITIAL_COUNT && (
+        <div className="mt-3.5 flex justify-center">
+          <button
+            onClick={() => setShowAll((v) => !v)}
+            className="view-all-link px-3 py-1.5 border border-border hover:border-foreground bg-muted/40 text-[11px] font-mono flex items-center gap-1.5 transition-colors"
+          >
+            {showAll ? "Show Less" : `View All (${filteredItems.length})`}
+            <motion.svg
+              width="9"
+              height="9"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.5"
+              animate={{ rotate: showAll ? 180 : 0 }}
+              transition={{ duration: 0.2 }}
+            >
+              <path d="M6 9l6 6 6-6" />
+            </motion.svg>
+          </button>
+        </div>
+      )}
+
+      {/* Minimal Lightbox Modal */}
       <AnimatePresence>
         {selectedItem && (
-          <Lightbox item={selectedItem} onClose={() => setSelectedItem(null)} />
+          <motion.div
+            key="lightbox-overlay"
+            className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-background/85 backdrop-blur-md"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setSelectedItem(null)}
+          >
+            <motion.div
+              key="lightbox-content"
+              className="relative max-w-2xl w-full max-h-[90vh] overflow-y-auto bg-card border border-border shadow-2xl"
+              initial={{ scale: 0.96, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.96, opacity: 0 }}
+              transition={{ duration: 0.2 }}
+              onClick={(e) => e.stopPropagation()}
+            >
+              <button
+                onClick={() => setSelectedItem(null)}
+                className="absolute top-3 right-3 z-10 w-8 h-8 flex items-center justify-center bg-background/80 hover:bg-background border border-border text-foreground transition-colors"
+                aria-label="Close dialog"
+              >
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                  <path d="M18 6L6 18M6 6l12 12" />
+                </svg>
+              </button>
+
+              <div className="relative w-full aspect-[16/10] bg-muted overflow-hidden border-b border-border">
+                <img
+                  src={selectedItem.imageUrl}
+                  alt={selectedItem.title}
+                  className="w-full h-full object-cover"
+                />
+              </div>
+
+              <div className="p-4 sm:p-5">
+                <div className="flex items-center gap-2 mb-2">
+                  <span className="text-[10px] font-mono uppercase tracking-wider text-muted-foreground px-2 py-0.5 border border-border bg-muted/50">
+                    {selectedItem.category}
+                  </span>
+                </div>
+                
+                <h2 className="text-base sm:text-lg font-semibold text-foreground mb-2">
+                  {selectedItem.title}
+                </h2>
+
+                <p className="text-xs text-muted-foreground leading-relaxed mb-4">
+                  {selectedItem.description}
+                </p>
+
+                <div className="mb-4">
+                  <h3 className="text-[10px] font-mono uppercase tracking-wider text-muted-foreground mb-1.5">
+                    Tools Used
+                  </h3>
+                  <div className="flex flex-wrap gap-1.5">
+                    {selectedItem.toolstack.map((tool) => (
+                      <span
+                        key={tool}
+                        className="px-2 py-0.5 text-[10px] font-mono text-foreground bg-muted border border-border"
+                      >
+                        {tool}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="flex flex-wrap gap-1.5 pt-3 border-t border-border">
+                  {selectedItem.tags.map((tag) => (
+                    <span
+                      key={tag}
+                      className="text-[10px] font-mono text-muted-foreground"
+                    >
+                      #{tag}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </motion.div>
+          </motion.div>
         )}
       </AnimatePresence>
     </section>

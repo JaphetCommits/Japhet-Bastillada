@@ -7,6 +7,7 @@ import RecommendationSection from "@/components/RecommendationSection";
 import RecentProjects from "@/components/RecentProjects";
 import RecentCertifications from "@/components/RecentCertifications";
 import Gallery from "@/components/Gallery";
+import Documentaries from "@/components/Documentaries";
 import FooterSection from "@/components/FooterSection";
 import { useScrollReveal, type ScrollRevealType } from "@/hooks/useScrollReveal";
 
@@ -61,8 +62,9 @@ export default function HomePage() {
             <RevealCard delay={0.15}><RecentProjects /></RevealCard>
             <RevealCard delay={0.2} type="fadeRight"><RecentCertifications /></RevealCard>
             <RevealCard delay={0.25}><Gallery /></RevealCard>
-            <RevealCard delay={0.3} type="scale"><RecommendationSection /></RevealCard>
-            <RevealCard delay={0.35}><FooterSection /></RevealCard>
+            <RevealCard delay={0.3} type="fadeRight"><Documentaries /></RevealCard>
+            <RevealCard delay={0.35} type="scale"><RecommendationSection /></RevealCard>
+            <RevealCard delay={0.4}><FooterSection /></RevealCard>
           </div>
           
           {/* Right Column (Sidebar Container) */}

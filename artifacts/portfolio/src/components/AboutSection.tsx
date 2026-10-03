@@ -1,7 +1,6 @@
 const bios = [
-  "I'm a first-year Computer Science student and freelancer with a dual passion for software engineering and digital design. My journey is defined by a \"builder\" mindset—whether it's developing RFID-based systems like TimeGym or crafting brand identities through Kodigo.",
-  "I've helped startups and local businesses grow and streamline their processes through software solutions. I've also built a community of developers, sharing knowledge and mentoring aspiring engineers in the region.",
-  "Lately, I've been diving deeper into the world of artificial intelligence, focusing on integrating AI tools and techniques into modern applications. My work in this area includes developing AI-powered solutions and leveraging generative AI to optimize development workflows.",
+  "I'm a Computer Science student and product-driven developer with a relentless builder mindset. As a co-founder and system architect behind Dayong (1st Runner-Up at TECHTOPIA PitchLab) and technical contributor at DOST Sidlak TBI, I specialize in taking systems from raw whiteboard concepts to production-ready platforms.",
+  "My stack spans full-stack web engineering, database architecture, and digital media design. Lately, I focus heavily on applied artificial intelligence—integrating modern LLMs and generative AI pipelines into responsive interfaces to automate workflows and elevate user experiences."
 ];
 
 export default function AboutSection() {
