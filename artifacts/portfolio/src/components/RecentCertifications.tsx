@@ -8,7 +8,7 @@ const certs = [
 
 export default function RecentCertifications() {
   return (
-    <section className="p-5">
+    <section className="p-4 sm:p-5">
       <div className="flex items-center justify-between mb-4">
         <h2 className="section-title">Recent Certifications</h2>
         <a href="#" className="view-all-link">

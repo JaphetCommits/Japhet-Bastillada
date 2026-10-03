@@ -228,7 +228,7 @@ export default function Gallery() {
           >
             <motion.div
               key="lightbox-content"
-              className="relative max-w-2xl w-full max-h-[90vh] overflow-y-auto bg-card border border-border shadow-2xl"
+              className="relative max-w-2xl w-full max-h-[90dvh] overflow-y-auto bg-card border border-border shadow-2xl"
               initial={{ scale: 0.96, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.96, opacity: 0 }}
@@ -237,7 +237,7 @@ export default function Gallery() {
             >
               <button
                 onClick={() => setSelectedItem(null)}
-                className="absolute top-3 right-3 z-10 w-8 h-8 flex items-center justify-center bg-background/80 hover:bg-background border border-border text-foreground transition-colors"
+                className="absolute top-2 right-2 sm:top-3 sm:right-3 z-10 w-10 h-10 sm:w-8 sm:h-8 flex items-center justify-center bg-background/80 hover:bg-background border border-border text-foreground transition-colors"
                 aria-label="Close dialog"
               >
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -245,11 +245,11 @@ export default function Gallery() {
                 </svg>
               </button>
 
-              <div className="relative w-full aspect-[16/10] bg-muted overflow-hidden border-b border-border">
+              <div className="relative w-full bg-muted overflow-hidden border-b border-border flex items-center justify-center">
                 <img
                   src={selectedItem.imageUrl}
                   alt={selectedItem.title}
-                  className="w-full h-full object-cover"
+                  className="w-full max-h-[60dvh] object-contain"
                 />
               </div>
 

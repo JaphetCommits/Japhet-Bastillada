@@ -58,27 +58,33 @@ export default function PortfolioChatbot(): React.JSX.Element {
   };
 
   return (
-    <div className="fixed bottom-5 right-5 z-50 font-sans">
+    <div
+      className="fixed z-50 font-sans right-3 bottom-3 sm:right-5 sm:bottom-5"
+      style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
+    >
       {/* Floating Toggle Button */}
       {!isOpen && (
         <button 
           onClick={() => setIsOpen(true)}
-          className="bg-[hsl(var(--foreground))] text-[hsl(var(--background))] px-5 py-3  shadow-xl hover:opacity-90 transition duration-200 flex items-center gap-2"
+          aria-label="Open chat with Japhet's assistant"
+          className="bg-[hsl(var(--foreground))] text-[hsl(var(--background))] px-4 py-3 sm:px-5 text-sm sm:text-base shadow-xl hover:opacity-90 active:scale-95 transition duration-200 flex items-center gap-2"
         >
-          <span>💬</span> Chat with Japhet
+          <span>💬</span>
+          <span className="hidden min-[380px]:inline">Chat with Japhet</span>
+          <span className="min-[380px]:hidden">Chat</span>
         </button>
       )}
 
       {/* Chatbox Window Container */}
       {isOpen && (
-        <div className="w-85 h-100 bg-[hsl(var(--card))] rounded-xl shadow-2xl border border-[hsl(var(--border))] flex flex-col overflow-hidden">
+        <div className="w-[calc(100vw-1.5rem)] sm:w-85 h-[min(75dvh,560px)] sm:h-100 bg-[hsl(var(--card))] rounded-xl shadow-2xl border border-[hsl(var(--border))] flex flex-col overflow-hidden">
           {/* Header */}
           <div className="bg-[hsl(var(--foreground))] text-[hsl(var(--background))] p-4 flex justify-between items-center shadow-sm">
             <div className="flex items-center gap-2">
               <span className="w-2 h-2 rounded-full bg-[hsl(var(--background))] animate-pulse" />
               <span className="font-medium tracking-wide text-sm">Japhet Assistant</span>
             </div>
-            <button onClick={() => setIsOpen(false)} className="text-[hsl(var(--background))] hover:opacity-70 text-sm p-1">
+            <button onClick={() => setIsOpen(false)} aria-label="Close chat" className="text-[hsl(var(--background))] hover:opacity-70 text-base w-9 h-9 -m-2 flex items-center justify-center">
               ✕
             </button>
           </div>
@@ -113,7 +119,7 @@ export default function PortfolioChatbot(): React.JSX.Element {
               value={input}
               onChange={(e: React.ChangeEvent<HTMLInputElement>) => setInput(e.target.value)}
               placeholder="Ask about skills or background..."
-              className="flex-1 border border-[hsl(var(--border))] rounded-lg px-3 py-2 text-sm bg-[hsl(var(--background))] text-[hsl(var(--foreground))] focus:outline-none focus:ring-2 focus:ring-[hsl(var(--foreground))]/20 focus:border-[hsl(var(--foreground))]"
+              className="flex-1 min-w-0 border border-[hsl(var(--border))] rounded-lg px-3 py-2 text-base sm:text-sm bg-[hsl(var(--background))] text-[hsl(var(--foreground))] focus:outline-none focus:ring-2 focus:ring-[hsl(var(--foreground))]/20 focus:border-[hsl(var(--foreground))]"
               disabled={loading}
             />
             <button 

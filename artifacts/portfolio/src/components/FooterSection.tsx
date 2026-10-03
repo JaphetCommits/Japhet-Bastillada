@@ -59,18 +59,18 @@ export default function FooterSection() {
   return (
     <motion.footer
       ref={ref}
-      className="px-4 sm:px-6 py-16 sm:py-24 mt-12 border-t border-border bg-background"
+      className="px-4 sm:px-6 py-8 sm:py-24 sm:mt-12 border-t border-border bg-background"
       initial={variants.initial}
       whileInView={variants.animate}
       viewport={{ once: true, amount: 0.15 }}
       transition={{ duration: 0.45, ease: "easeOut" }}
     >
-      <div className="flex flex-col lg:flex-row justify-between gap-16 lg:gap-24 mb-16 max-w-7xl mx-auto">
+      <div className="flex flex-col lg:flex-row justify-between gap-10 sm:gap-16 lg:gap-24 mb-10 sm:mb-16 max-w-7xl mx-auto">
         
         {/* Left Side: Call to Action & Contact Cards */}
         <div className="lg:w-7/12 flex flex-col">
           <motion.h2 
-            className="text-4xl sm:text-6xl font-semibold tracking-tighter text-foreground mb-4"
+            className="text-[2rem] leading-[1.1] sm:text-6xl font-semibold tracking-tighter text-foreground mb-4"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -79,7 +79,7 @@ export default function FooterSection() {
             Let's create something <span className="text-muted-foreground italic">impactful.</span>
           </motion.h2>
           <motion.p 
-            className="text-sm sm:text-base text-muted-foreground max-w-md mb-8"
+            className="text-sm sm:text-base text-muted-foreground max-w-md mb-6 sm:mb-8"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -93,20 +93,20 @@ export default function FooterSection() {
               <motion.a
                 key={i}
                 href={action.href}
-                className="group relative flex flex-col justify-between p-4 sm:p-5 border border-border bg-card hover:border-foreground transition-all duration-300 h-32 overflow-hidden"
+                className="group relative flex flex-row sm:flex-col items-center sm:items-stretch sm:justify-between gap-3 sm:gap-0 p-4 sm:p-5 border border-border bg-card hover:border-foreground transition-all duration-300 sm:h-32 overflow-hidden"
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.4, delay: 0.2 + (i * 0.1) }}
                 whileHover={{ y: -2 }}
               >
-                <div className="absolute top-0 right-0 p-4 opacity-0 group-hover:opacity-100 transform translate-x-2 -translate-y-2 group-hover:translate-x-0 group-hover:translate-y-0 transition-all duration-300">
+                <div className="absolute top-1/2 -translate-y-1/2 sm:translate-y-0 sm:top-0 right-0 p-4 opacity-60 sm:opacity-0 group-hover:opacity-100 transform sm:translate-x-2 sm:-translate-y-2 group-hover:translate-x-0 group-hover:translate-y-0 transition-all duration-300">
                    <ArrowUpRight className="w-5 h-5 text-foreground" />
                 </div>
-                <div className="text-muted-foreground group-hover:text-foreground transition-colors duration-300">
+                <div className="text-muted-foreground group-hover:text-foreground transition-colors duration-300 flex-shrink-0">
                   {action.icon}
                 </div>
-                <div className="mt-4">
+                <div className="sm:mt-4 min-w-0 pr-8 sm:pr-0">
                   <h4 className="text-[11px] font-mono font-semibold uppercase tracking-wider text-foreground mb-1">
                     {action.title}
                   </h4>
@@ -120,7 +120,7 @@ export default function FooterSection() {
         </div>
 
         {/* Right Side: Links & Info */}
-        <div className="lg:w-4/12 grid grid-cols-1 sm:grid-cols-2 gap-10">
+        <div className="lg:w-4/12 grid grid-cols-2 gap-6 sm:gap-10">
           
           {/* Memberships */}
           <motion.div
@@ -152,7 +152,7 @@ export default function FooterSection() {
           </motion.div>
 
           {/* Socials & Speaking */}
-          <div className="flex flex-col gap-10">
+          <div className="flex flex-col gap-6 sm:gap-10">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -208,7 +208,7 @@ export default function FooterSection() {
 
       {/* Footer Bottom Bar */}
       <motion.div 
-        className="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-4 pt-6 border-t border-border"
+        className="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center text-center gap-3 sm:gap-4 pt-6 border-t border-border"
         initial={{ opacity: 0 }}
         whileInView={{ opacity: 1 }}
         viewport={{ once: true }}

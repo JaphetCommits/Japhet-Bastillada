@@ -12,12 +12,11 @@ const item = {
 
 export default function ProfileHeader() {
   return (
-    <div className="relative flex flex-col sm:flex-row items-center gap-4 min-h-[140px] overflow-hidden p-4">
+    <div className="relative flex flex-col sm:flex-row items-center gap-3 sm:gap-4 min-h-[140px] overflow-hidden p-4 pt-6 sm:pt-4">
       
       {/* ── Photo with edge blend ── */}
       <motion.div
-        className="relative flex-shrink-0"
-        style={{ width: 120, height: 120 }}
+        className="relative flex-shrink-0 w-[104px] h-[104px] sm:w-[120px] sm:h-[120px]"
         initial={{ opacity: 0, scale: 0.95 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 0.6, ease: "easeOut" }}
@@ -37,14 +36,14 @@ export default function ProfileHeader() {
 
       {/* ── Info ── */}
       <motion.div
-        className="flex-1 flex flex-col justify-center gap-0 pl-0 sm:pl-5 py-4 pr-12 w-full"
+        className="flex-1 flex flex-col justify-center items-center sm:items-start text-center sm:text-left gap-0 pl-0 sm:pl-5 py-1 sm:py-4 sm:pr-12 w-full min-w-0"
         variants={container}
         initial="hidden"
         animate="show"
       >
         {/* Row 1 — name + badge */}
         <motion.div variants={item} className="flex items-center gap-2 mb-1">
-          <h1 className="text-[18px] font-semibold text-black dark:text-white leading-tight tracking-tight">
+          <h1 className="text-[20px] sm:text-[18px] font-semibold text-black dark:text-white leading-tight tracking-tight">
             Japhet Bastillada
           </h1>
           <span
@@ -66,8 +65,8 @@ export default function ProfileHeader() {
         </motion.div>
 
         {/* Row 3 — roles + achievement */}
-        <motion.div variants={item} className="flex items-center gap-3 flex-wrap mb-4">
-          <div className="flex items-center">
+        <motion.div variants={item} className="flex flex-col sm:flex-row items-center gap-2.5 sm:gap-3 sm:flex-wrap mb-4">
+          <div className="flex items-center flex-wrap justify-center sm:justify-start">
             {["AI", "Software Engineer", "Content Creator"].map((tag, i) => (
               <span key={tag} className="flex items-center">
                 {i > 0 && <span className="text-black/30 dark:text-white/30 text-[12px] mx-2">\</span>}
@@ -76,7 +75,7 @@ export default function ProfileHeader() {
             ))}
           </div>
           <motion.span
-            className="inline-flex items-center gap-1.5 text-[11px] font-medium text-black px-3 py-1 cursor-pointer"
+            className="inline-flex items-center gap-1.5 text-[11px] font-medium text-black px-3 py-1.5 sm:py-1 cursor-pointer max-w-full text-left leading-snug"
             style={{ background: "#ffffff", border: "1px solid rgba(0, 0, 0, 0.1)" }}
             whileHover={{ 
               scale: 1.05,
@@ -96,7 +95,7 @@ export default function ProfileHeader() {
         </motion.div>
 
         {/* Row 4 — action buttons */}
-        <motion.div variants={item} className="flex flex-wrap gap-2.5">
+        <motion.div variants={item} className="grid grid-cols-2 sm:flex sm:flex-wrap gap-2 sm:gap-2.5 w-full sm:w-auto">
           {[
             {
               label: "Schedule a Call",
@@ -115,7 +114,7 @@ export default function ProfileHeader() {
             <motion.a
               key={btn.label}
               href="#"
-              className="inline-flex items-center gap-2 text-[11px] font-medium px-4 py-2 text-black/70 dark:text-white/70 bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 transition-all duration-300"
+              className="inline-flex items-center justify-center gap-2 text-[12px] sm:text-[11px] font-medium px-4 py-2.5 sm:py-2 min-h-[40px] sm:min-h-0 first:col-span-2 text-black/70 dark:text-white/70 bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 transition-all duration-300"
               style={{ backdropFilter: "blur(10px)" }}
               whileHover={{ 
                 scale: 1.05,

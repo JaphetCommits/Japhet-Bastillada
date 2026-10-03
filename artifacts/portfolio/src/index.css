@@ -88,6 +88,47 @@ body {
   scroll-behavior: smooth;
 }
 
+/* ---------- mobile polish ---------- */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  overflow-x: clip;
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button,
+a {
+  touch-action: manipulation;
+}
+
+/* Prevent sticky hover styles after tapping on touch devices */
+@media (hover: none) {
+  .project-card:hover {
+    transform: none;
+    box-shadow: none;
+    background: hsl(var(--muted));
+    color: inherit;
+    border-color: hsl(var(--border));
+  }
+  .exp-row:hover {
+    background: transparent;
+  }
+}
+
+/* Hide scrollbars on horizontally scrollable chip rows */
+.scrollbar-none {
+  scrollbar-width: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
 /* Enhanced scroll transitions */
 ::-webkit-scrollbar {
   width: 8px;

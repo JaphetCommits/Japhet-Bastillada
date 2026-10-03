@@ -76,7 +76,7 @@ export default function TechStackSection() {
   const [expanded, setExpanded] = useState(false);
 
   return (
-    <section className="p-5">
+    <section className="p-4 sm:p-5">
       <div className="flex items-center justify-between mb-4">
         <h2 className="section-title">Tech Stack</h2>
         <button

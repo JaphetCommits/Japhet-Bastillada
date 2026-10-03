@@ -88,9 +88,11 @@ export default function RecommendationSection() {
 
   return (
     <section 
-      className="p-5"
+      className="p-4 sm:p-5"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
+      onTouchStart={() => setIsPaused(true)}
+      onTouchEnd={() => setIsPaused(false)}
     >
       <div className="flex items-center justify-between mb-5">
         <h2 className="section-title">Recommendations</h2>
@@ -160,12 +162,16 @@ export default function RecommendationSection() {
       </div>
 
       <div className="flex items-center justify-between mt-5">
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1 sm:gap-2">
           {recommendations.map((_, i) => (
-            <motion.button
+            <button
               key={i}
               onClick={() => go(i)}
-              className="h-[3px] relative overflow-hidden rounded-full"
+              aria-label={`Show recommendation ${i + 1}`}
+              className="py-3 px-1 sm:p-0 flex items-center"
+            >
+            <motion.span
+              className="block h-[3px] relative overflow-hidden rounded-full"
               animate={{ 
                 width: i === current ? 20 : 6, 
                 background: i === current ? "hsl(var(--foreground))" : "hsl(var(--border))" 
@@ -185,14 +191,16 @@ export default function RecommendationSection() {
                   style={{ background: "hsl(var(--foreground))", opacity: 0.3 }}
                 />
               )}
-            </motion.button>
+            </motion.span>
+            </button>
           ))}
         </div>
 
         <div className="flex items-center gap-2">
           <motion.button
             onClick={prev}
-            className="w-7 h-7 flex items-center justify-center text-black/40 dark:text-white/40 hover:text-black dark:hover:text-white transition-colors duration-300"
+            aria-label="Previous recommendation"
+            className="w-9 h-9 sm:w-7 sm:h-7 flex items-center justify-center text-black/40 dark:text-white/40 hover:text-black dark:hover:text-white transition-colors duration-300"
             style={{ 
               border: "1px solid hsl(var(--border))", 
               background: "hsl(var(--muted))" 
@@ -212,7 +220,8 @@ export default function RecommendationSection() {
           </motion.button>
           <motion.button
             onClick={next}
-            className="w-7 h-7 flex items-center justify-center text-black/40 dark:text-white/40 hover:text-black dark:hover:text-white transition-colors duration-300"
+            aria-label="Next recommendation"
+            className="w-9 h-9 sm:w-7 sm:h-7 flex items-center justify-center text-black/40 dark:text-white/40 hover:text-black dark:hover:text-white transition-colors duration-300"
             style={{ 
               border: "1px solid hsl(var(--border))", 
               background: "hsl(var(--muted))" 

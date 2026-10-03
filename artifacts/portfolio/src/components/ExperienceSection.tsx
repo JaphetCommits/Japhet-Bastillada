@@ -78,7 +78,7 @@ export default function ExperienceSection() {
   const [expanded, setExpanded] = useState<number | null>(null);
 
   return (
-    <section className="p-5">
+    <section className="p-4 sm:p-5">
       <h2 className="section-title mb-5">Experience</h2>
       <div className="flex flex-col">
         {experience.map((item, i) => {
