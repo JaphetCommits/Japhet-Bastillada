@@ -46,13 +46,15 @@ export default function FooterSection() {
       title: "Let's Talk",
       description: "Schedule a Call",
       icon: <Phone className="w-4 h-4" />,
-      href: "https://calendly.com/japhet",
+      href: "mailto:japhetbas15@gmail.com?subject=Let's%20Schedule%20a%20Call",
+      target: "_blank",
     },
     {
       title: "Blog",
       description: "Read my blog",
       icon: <BookOpen className="w-4 h-4" />,
-      href: "https://japhet.dev/blog",
+      href: "https://github.com/JaphetCommits",
+      target: "_blank",
     },
   ];
 
@@ -93,6 +95,8 @@ export default function FooterSection() {
               <motion.a
                 key={i}
                 href={action.href}
+                target={action.target}
+                rel={action.target ? "noopener noreferrer" : undefined}
                 className="group relative flex flex-row sm:flex-col items-center sm:items-stretch sm:justify-between gap-3 sm:gap-0 p-4 sm:p-5 border border-border bg-card hover:border-foreground transition-all duration-300 sm:h-32 overflow-hidden"
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
