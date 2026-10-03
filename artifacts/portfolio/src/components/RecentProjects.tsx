@@ -1,7 +1,28 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 
+import tabulationImg from "../assets/CCS MR. AND MS. TABULATION SYSTEM.jpg";
+import dayongImg from "../assets/PLATFORM DAYOGN.png";
+
 const allProjects = [
+  {
+    name: "Dayong Platform",
+    desc: "AI-driven community platform",
+    url: "dayong.app",
+    tag: "ai · fullstack",
+    detail: "A modern platform focused on community building and problem-solving.",
+    role: "Fullstack AI-Driven Development",
+    image: dayongImg,
+  },
+  {
+    name: "CCS Tabulation System",
+    desc: "Mr. and Ms. Pageant Scoring System",
+    url: "ccs-tabulation.web",
+    tag: "ui/ux · web",
+    detail: "A real-time scoring and tabulation system used by judges to seamlessly score candidates during the pageant.",
+    role: "Lead UI/UX",
+    image: tabulationImg,
+  },
   {
     name: "TimeGym",
     desc: "RFID-based gym management system",
@@ -109,6 +130,11 @@ export default function RecentProjects() {
                 transition={{ duration: 0.22, delay: i >= INITIAL_COUNT ? (i - INITIAL_COUNT) * 0.05 : 0 }}
               >
                 <div>
+                  {proj.image && (
+                    <div className="mb-3 w-full h-32 sm:h-40 rounded bg-black/5 dark:bg-white/5 overflow-hidden border border-black/10 dark:border-white/10">
+                      <img src={proj.image} alt={proj.name} className="w-full h-full object-cover object-top" />
+                    </div>
+                  )}
                   <div className="flex items-start justify-between gap-1">
                     <h3 className="text-[13px] font-semibold text-black dark:text-white mb-1">{proj.name}</h3>
                     <motion.svg
@@ -123,7 +149,7 @@ export default function RecentProjects() {
                   <p className="text-[11px] text-black/50 dark:text-white/50 leading-relaxed mb-2">{proj.desc}</p>
                   <span className="text-[10px] text-black/30 dark:text-white/30 font-mono">{proj.url}</span>
                 </div>
-                <div className="mt-2.5">
+                <div className="mt-2.5 flex items-center gap-2 flex-wrap">
                   <span 
                     className="text-[10px] text-black/60 dark:text-white/60 px-2 py-0.5" 
                     style={{ 
@@ -133,6 +159,17 @@ export default function RecentProjects() {
                   >
                     {proj.tag}
                   </span>
+                  {proj.role && (
+                    <span 
+                      className="text-[10px] text-[hsl(var(--primary))] font-medium px-2 py-0.5" 
+                      style={{ 
+                        background: "hsl(var(--primary) / 0.1)", 
+                        border: "1px solid hsl(var(--primary) / 0.2)" 
+                      }}
+                    >
+                      Role: {proj.role}
+                    </span>
+                  )}
                 </div>
                 <AnimatePresence>
                   {isOpen && (
