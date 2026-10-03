@@ -3,8 +3,17 @@ import { motion, AnimatePresence } from "framer-motion";
 
 import tabulationImg from "../assets/CCS MR. AND MS. TABULATION SYSTEM.jpg";
 import dayongImg from "../assets/PLATFORM DAYOGN.png";
+import ssgImg from "../assets/SSG VOTING SYSTEM.jpg";
 
 const allProjects = [
+  {
+    name: "SSG Voting System",
+    desc: "Supreme Student Government Voting Platform",
+    url: "ssg-voting.app",
+    tag: "web · secure",
+    detail: "A secure and efficient electronic voting system designed for the Supreme Student Government elections, ensuring real-time results and vote integrity.",
+    image: ssgImg,
+  },
   {
     name: "Dayong Platform",
     desc: "AI-driven community platform",
