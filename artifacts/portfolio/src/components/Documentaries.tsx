@@ -1,5 +1,13 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+  DialogDescription,
+} from "@/components/ui/dialog";
 import imgDesignThinking101 from "@/assets/DOST  SIDLAK TBI Startup 101 Design Thinkingjpg.jpg";
 import imgReversePitching from "@/assets/DOST  SIDLAK TBI reverse pitching.jpg";
 import imgWordPress from "@/assets/DOST SIDLAK TBI LUNCH WORD PRESS SITE SESSION 1.jpg";
@@ -259,7 +267,6 @@ const marqueeItems = [...documentaries, ...documentaries];
 export default function Documentaries() {
   const [selectedItem, setSelectedItem] = useState<DocumentaryItem | null>(null);
   const [isHovered, setIsHovered] = useState(false);
-  const [showAll, setShowAll] = useState(false);
 
   return (
     <section className="p-4 sm:p-5 overflow-hidden">
@@ -288,56 +295,9 @@ export default function Documentaries() {
         </div>
       </div>
 
-      {showAll ? (
-        <motion.div
-          className="grid grid-cols-2 gap-2 sm:gap-3"
-          layout
-        >
-          <AnimatePresence mode="popLayout">
-            {documentaries.map((item, index) => (
-              <motion.div
-                key={item.id}
-                layout
-                initial={{ opacity: 0, scale: 0.97 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.97 }}
-                transition={{ duration: 0.2, delay: (index % 6) * 0.05 }}
-                className="relative group cursor-pointer overflow-hidden border border-border bg-card hover:border-foreground transition-colors duration-200"
-                onClick={() => setSelectedItem(item)}
-              >
-                {/* Fixed Dimension Aspect Container */}
-                <div className="relative w-full aspect-square sm:aspect-[16/10] overflow-hidden bg-muted">
-                  <img
-                    src={item.imageUrl}
-                    alt={item.title}
-                    className="w-full h-full object-cover transition-transform duration-300 ease-out group-hover:scale-105"
-                    loading="lazy"
-                  />
-                  {/* Minimal Dark Gradient Scrim */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-background/90 via-background/25 to-transparent opacity-80 group-hover:opacity-95 transition-opacity duration-200" />
-                  {/* Minimal Bottom Info Strip */}
-                  <div className="absolute inset-x-0 bottom-0 p-2 sm:p-3 flex items-end justify-between gap-2">
-                    <div className="min-w-0">
-                      <span className="text-[9px] font-mono text-muted-foreground uppercase tracking-wider block mb-0.5">
-                        {item.category}
-                      </span>
-                      <h3 className="text-[12px] font-semibold text-foreground truncate group-hover:underline decoration-1 underline-offset-2">
-                        {item.title}
-                      </h3>
-                    </div>
-                    <span className="text-[11px] text-muted-foreground opacity-60 group-hover:opacity-100 group-hover:text-foreground transition-opacity shrink-0 font-mono">
-                      ↗
-                    </span>
-                  </div>
-                </div>
-              </motion.div>
-            ))}
-          </AnimatePresence>
-        </motion.div>
-      ) : (
-        /* Infinite Row Gallery Container */
-        <div 
-          className="relative flex overflow-hidden w-full -mx-4 px-4 sm:-mx-5 sm:px-5"
+      {/* Infinite Row Gallery Container */}
+      <div 
+        className="relative flex overflow-hidden w-full -mx-4 px-4 sm:-mx-5 sm:px-5"
           onMouseEnter={() => setIsHovered(true)}
           onMouseLeave={() => setIsHovered(false)}
         >
@@ -383,28 +343,69 @@ export default function Documentaries() {
             ))}
           </div>
         </div>
-      )}
 
-      {/* Show More / Show Less Toggle to Keep Space */}
+      {/* View All Dialog */}
       <div className="mt-4 flex justify-center">
-        <button
-          onClick={() => setShowAll((v) => !v)}
-          className="view-all-link px-3 py-1.5 border border-border hover:border-foreground bg-muted/40 text-[11px] font-mono flex items-center gap-1.5 transition-colors"
-        >
-          {showAll ? "Show Less" : `View All (${documentaries.length})`}
-          <motion.svg
-            width="9"
-            height="9"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2.5"
-            animate={{ rotate: showAll ? 180 : 0 }}
-            transition={{ duration: 0.2 }}
-          >
-            <path d="M6 9l6 6 6-6" />
-          </motion.svg>
-        </button>
+        <Dialog>
+          <DialogTrigger asChild>
+            <button
+              className="view-all-link px-3 py-1.5 border border-border hover:border-foreground bg-muted/40 text-[11px] font-mono flex items-center gap-1.5 transition-colors group"
+            >
+              View All ({documentaries.length})
+              <motion.svg
+                width="9"
+                height="9"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.5"
+                className="transition-transform group-hover:translate-x-0.5"
+              >
+                <path d="M5 12h14M12 5l7 7-7 7" />
+              </motion.svg>
+            </button>
+          </DialogTrigger>
+          <DialogContent className="sm:max-w-4xl bg-[hsl(var(--card))] border-[hsl(var(--border))] max-h-[85vh] flex flex-col p-4 sm:p-6">
+            <DialogHeader className="mb-2 shrink-0">
+              <DialogTitle className="text-lg font-semibold text-[hsl(var(--foreground))]">All Documentaries</DialogTitle>
+              <DialogDescription className="text-sm text-[hsl(var(--muted-foreground))]">
+                A visual journey of my projects, competitions, and experiences.
+              </DialogDescription>
+            </DialogHeader>
+            <div className="flex-1 overflow-y-auto pr-2 -mr-2 pb-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+                {documentaries.map((item, index) => (
+                  <motion.div
+                    key={`doc-modal-${item.id}-${index}`}
+                    className="relative group cursor-pointer overflow-hidden border border-border bg-card hover:border-foreground transition-colors duration-200 shrink-0"
+                    onClick={() => setSelectedItem(item)}
+                    whileHover={{ y: -2 }}
+                  >
+                    <div className="relative w-full aspect-[16/10] overflow-hidden bg-muted">
+                      <img
+                        src={item.imageUrl}
+                        alt={item.title}
+                        className="w-full h-full object-cover transition-transform duration-300 ease-out group-hover:scale-105"
+                        loading="lazy"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-background/90 via-background/25 to-transparent opacity-80 group-hover:opacity-95 transition-opacity duration-200" />
+                      <div className="absolute inset-x-0 bottom-0 p-3 flex items-end justify-between gap-2">
+                        <div className="min-w-0">
+                          <span className="text-[9px] font-mono text-muted-foreground uppercase tracking-wider block mb-0.5">
+                            {item.category}
+                          </span>
+                          <h3 className="text-[12px] font-semibold text-foreground truncate group-hover:underline decoration-1 underline-offset-2">
+                            {item.title}
+                          </h3>
+                        </div>
+                      </div>
+                    </div>
+                  </motion.div>
+                ))}
+              </div>
+            </div>
+          </DialogContent>
+        </Dialog>
       </div>
 
       {/* Minimal Lightbox Modal */}
