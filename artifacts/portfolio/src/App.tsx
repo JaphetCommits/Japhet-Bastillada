@@ -6,6 +6,7 @@ import NotFound from "@/pages/not-found";
 import HomePage from "@/pages/HomePage";
 import { ThemeProvider } from "@/contexts/ThemeContext";
 import PortfolioChatbot from "@/components/Chatbot";
+import { LenisProvider } from "@/components/LenisProvider";
 
 const queryClient = new QueryClient();
 
@@ -23,11 +24,13 @@ function App() {
     <ThemeProvider>
       <QueryClientProvider client={queryClient}>
         <TooltipProvider>
-          <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
-            <Router />
-          </WouterRouter>
-          <PortfolioChatbot />
-          <Toaster />
+          <LenisProvider>
+            <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
+              <Router />
+            </WouterRouter>
+            <PortfolioChatbot />
+            <Toaster />
+          </LenisProvider>
         </TooltipProvider>
       </QueryClientProvider>
     </ThemeProvider>

@@ -32,30 +32,37 @@ export function useScrollReveal(options: ScrollRevealOptions = {}) {
 
   // Get animation variants based on type
   const getAnimationVariants = () => {
+    const defaultTransition = { 
+      type: "spring", 
+      stiffness: 260, 
+      damping: 20, 
+      mass: 0.5 
+    };
+
     const variants: Record<ScrollRevealType, { initial: any; animate: any }> = {
       fadeUp: {
-        initial: { opacity: 0, y: 24 },
-        animate: { opacity: 1, y: 0 }
+        initial: { opacity: 0, y: 30 },
+        animate: { opacity: 1, y: 0, transition: defaultTransition }
       },
       fadeDown: {
-        initial: { opacity: 0, y: -24 },
-        animate: { opacity: 1, y: 0 }
+        initial: { opacity: 0, y: -30 },
+        animate: { opacity: 1, y: 0, transition: defaultTransition }
       },
       fadeLeft: {
-        initial: { opacity: 0, x: -24 },
-        animate: { opacity: 1, x: 0 }
+        initial: { opacity: 0, x: -30 },
+        animate: { opacity: 1, x: 0, transition: defaultTransition }
       },
       fadeRight: {
-        initial: { opacity: 0, x: 24 },
-        animate: { opacity: 1, x: 0 }
+        initial: { opacity: 0, x: 30 },
+        animate: { opacity: 1, x: 0, transition: defaultTransition }
       },
       scale: {
-        initial: { opacity: 0, scale: 0.92 },
-        animate: { opacity: 1, scale: 1 }
+        initial: { opacity: 0, scale: 0.9 },
+        animate: { opacity: 1, scale: 1, transition: defaultTransition }
       },
       rotate: {
-        initial: { opacity: 0, scale: 0.92, rotate: -4 },
-        animate: { opacity: 1, scale: 1, rotate: 0 }
+        initial: { opacity: 0, scale: 0.9, rotate: -4 },
+        animate: { opacity: 1, scale: 1, rotate: 0, transition: defaultTransition }
       }
     };
     return variants[type];
