@@ -17,5 +17,6 @@
     "concurrently": "^10.0.5",
     "prettier": "^3.8.1",
     "typescript": "~5.9.2"
-  }
+  },
+  "packageManager": "pnpm@9.15.9"
 }
