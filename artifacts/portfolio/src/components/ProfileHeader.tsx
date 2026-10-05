@@ -88,13 +88,13 @@ export default function ProfileHeader() {
             ))}
           </div>
           <motion.span
-            className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-white px-3 py-1.5 sm:py-1 cursor-pointer max-w-full text-left leading-snug bg-gradient-to-r from-blue-600 via-violet-600 to-fuchsia-600 shadow-sm border border-transparent"
+            className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-white px-3 py-1.5 sm:py-1 cursor-pointer max-w-full text-left leading-snug bg-gradient-to-r from-violet-500 to-fuchsia-500 shadow-sm border border-transparent"
             whileHover={{ 
-              scale: 1.05,
-              boxShadow: "0 4px 12px rgba(124, 58, 237, 0.25)"
+              scale: 1.03,
+              boxShadow: "0 6px 16px rgba(139, 92, 246, 0.3)"
             }}
-            whileTap={{ scale: 0.98 }}
-            transition={{ duration: 0.2 }}
+            whileTap={{ scale: 0.97 }}
+            transition={{ type: "spring", stiffness: 400, damping: 25 }}
           >
             <svg width="10" height="10" viewBox="0 0 24 24" fill="white" stroke="white" strokeWidth="2.5">
               <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
