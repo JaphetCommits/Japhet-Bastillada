@@ -6,6 +6,26 @@ interface Message {
 }
 
 export default function PortfolioChatbot(): React.JSX.Element {
+  const formatMessageText = (text: string) => {
+    // Split by ** to parse bold text
+    const parts = text.split(/(\*\*.*?\*\*)/g);
+    return parts.map((part, index) => {
+      if (part.startsWith("**") && part.endsWith("**")) {
+        return <strong key={index} className="font-semibold">{part.slice(2, -2)}</strong>;
+      }
+      return (
+        <span key={index}>
+          {part.split('\n').map((line, i, arr) => (
+            <React.Fragment key={i}>
+              {line}
+              {i < arr.length - 1 && <br />}
+            </React.Fragment>
+          ))}
+        </span>
+      );
+    });
+  };
+
   const [isOpen, setIsOpen] = useState<boolean>(false);
   const [messages, setMessages] = useState<Message[]>([
     { role: "model", text: "Hi! Ask me anything about Japhet's experience, skills, or projects!" }
@@ -98,7 +118,7 @@ export default function PortfolioChatbot(): React.JSX.Element {
                     ? "bg-[hsl(var(--foreground))] text-[hsl(var(--background))] rounded-br-none" 
                     : "bg-[hsl(var(--muted))] text-[hsl(var(--foreground))] rounded-bl-none border border-[hsl(var(--border))]"
                 }`}>
-                  {msg.text}
+                  {formatMessageText(msg.text)}
                 </div>
               </div>
             ))}

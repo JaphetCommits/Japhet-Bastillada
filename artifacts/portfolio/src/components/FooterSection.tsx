@@ -12,9 +12,22 @@ import {
   ArrowRight,
   ArrowUpRight 
 } from "lucide-react";
+import { useToast } from "@/hooks/use-toast";
 
 export default function FooterSection() {
   const { ref, variants } = useScrollReveal({ type: "fadeUp" });
+  const { toast } = useToast();
+
+  const handleEmailClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    if (href.startsWith("mailto:")) {
+      const email = href.replace("mailto:", "").split("?")[0];
+      navigator.clipboard.writeText(email);
+      toast({
+        title: "Copied to clipboard",
+        description: `${email} has been copied to your clipboard.`,
+      });
+    }
+  };
 
   const memberships = [
     {
@@ -97,6 +110,7 @@ export default function FooterSection() {
                 href={action.href}
                 target={action.target}
                 rel={action.target ? "noopener noreferrer" : undefined}
+                onClick={(e) => handleEmailClick(e as any, action.href)}
                 className="group relative flex flex-row sm:flex-col items-center sm:items-stretch sm:justify-between gap-3 sm:gap-0 p-4 sm:p-5 border border-border bg-card hover:border-foreground transition-all duration-300 sm:h-32 overflow-hidden"
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -199,6 +213,7 @@ export default function FooterSection() {
               </p>
               <motion.a
                 href="mailto:japhetbas15@gmail.com"
+                onClick={(e) => handleEmailClick(e as any, "mailto:japhetbas15@gmail.com")}
                 className="inline-flex items-center gap-2 text-[10px] font-mono font-medium text-foreground hover:gap-3 transition-all group"
               >
                 <span className="group-hover:underline decoration-1 underline-offset-2">Invite me</span>

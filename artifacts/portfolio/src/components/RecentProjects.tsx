@@ -155,35 +155,37 @@ export default function RecentProjects() {
                     </div>
                   )}
                   <div className="flex items-start justify-between gap-1">
-                    <h3 className="text-[13px] font-semibold text-black dark:text-white mb-1">{proj.name}</h3>
+                    <h3 className="text-[13px] font-semibold mb-1">{proj.name}</h3>
                     <motion.svg
                       width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"
-                      className="flex-shrink-0 mt-0.5 text-black/30 dark:text-white/30"
+                      className="flex-shrink-0 mt-0.5 opacity-30"
                       animate={{ rotate: isOpen ? 45 : 0 }}
                       transition={{ duration: 0.2 }}
                     >
                       <path d="M12 5v14M5 12h14"/>
                     </motion.svg>
                   </div>
-                  <p className="text-[11px] text-black/50 dark:text-white/50 leading-relaxed mb-2">{proj.desc}</p>
-                  <span className="text-[10px] text-black/30 dark:text-white/30 font-mono">{proj.url}</span>
+                  <p className="text-[11px] opacity-60 leading-relaxed mb-2">{proj.desc}</p>
+                  <span className="text-[10px] opacity-40 font-mono">{proj.url}</span>
                 </div>
                 <div className="mt-2.5 flex items-center gap-2 flex-wrap">
                   <span 
-                    className="text-[10px] text-black/60 dark:text-white/60 px-2 py-0.5" 
+                    className="text-[10px] px-2 py-0.5" 
                     style={{ 
                       background: "hsl(var(--muted))", 
-                      border: "1px solid hsl(var(--border))" 
+                      border: "1px solid hsl(var(--border))",
+                      color: "hsl(var(--foreground))"
                     }}
                   >
                     {proj.tag}
                   </span>
                   {proj.role && (
                     <span 
-                      className="text-[10px] text-[hsl(var(--primary))] font-medium px-2 py-0.5" 
+                      className="text-[10px] font-medium px-2 py-0.5" 
                       style={{ 
                         background: "hsl(var(--primary) / 0.1)", 
-                        border: "1px solid hsl(var(--primary) / 0.2)" 
+                        border: "1px solid hsl(var(--primary) / 0.2)",
+                        color: "hsl(var(--primary))"
                       }}
                     >
                       Role: {proj.role}
@@ -193,7 +195,7 @@ export default function RecentProjects() {
                 <AnimatePresence>
                   {isOpen && (
                     <motion.p
-                      className="text-[11px] text-black/50 dark:text-white/50 leading-relaxed mt-3.5 pt-3.5"
+                      className="text-[11px] opacity-60 leading-relaxed mt-3.5 pt-3.5"
                       style={{ borderTop: "1px solid hsl(var(--border))" }}
                       initial={{ opacity: 0, height: 0 }}
                       animate={{ opacity: 1, height: "auto" }}

@@ -3,10 +3,31 @@ import { motion, AnimatePresence } from "framer-motion";
 
 const experience = [
   {
-    role: "Tech Lead",
-    company: "Student Organization",
+    role: "Co-Founder and CEO",
+    company: "Dayong",
     year: "2026",
-    detail: "Leading a development team to architect, build, and deploy our official student organization website.",
+    detail: "A Digital bayanihan for farmers that allows farmers can source formal financial supports.",
+    type: "work"
+  },
+  {
+    role: "Lead UI/UX Designer",
+    company: "ACLC-SC",
+    year: "2026",
+    detail: "Leading and UI/UX Design Team to architect, design and develope our  official student organization website.",
+    type: "work"
+  },
+  {
+    role: "Co-Founder and CEO",
+    company: "Dayong",
+    year: "2026",
+    detail: "A Digital bayanihan for farmers that allows farmers can source formal financial supports.",
+    type: "work"
+  },
+  {
+    role: "Lead UI/UX Designer",
+    company: "ACLC-SC",
+    year: "2026",
+    detail: "Leading and UI/UX Design Team to architect, design and develope our  official student organization website.",
     type: "work"
   },
   {
@@ -114,7 +135,7 @@ export default function ExperienceSection() {
                       animate={{ rotate: isOpen ? 180 : 0 }}
                       transition={{ duration: 0.2 }}
                     >
-                      <path d="M6 9l6 6 6-6"/>
+                      <path d="M6 9l6 6 6-6" />
                     </motion.svg>
                   </div>
                 </div>
