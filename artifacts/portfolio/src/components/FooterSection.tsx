@@ -1,16 +1,16 @@
 import { motion } from "framer-motion";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
-import { 
-  Building2, 
-  Briefcase, 
-  Linkedin, 
-  Github, 
-  Instagram, 
-  Mail, 
-  Phone, 
-  BookOpen, 
+import {
+  Building2,
+  Briefcase,
+  Linkedin,
+  Github,
+  Instagram,
+  Mail,
+  Phone,
+  BookOpen,
   ArrowRight,
-  ArrowUpRight 
+  ArrowUpRight
 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 
@@ -43,9 +43,9 @@ export default function FooterSection() {
   ];
 
   const socialLinks = [
-    { name: "LinkedIn", icon: <Linkedin className="w-4 h-4" />, url: "https://linkedin.com/in/japhet" },
+    { name: "LinkedIn", icon: <Linkedin className="w-4 h-4" />, url: "https://www.linkedin.com/in/japhet-bastillada-9035b3325?utm_source=share_via&utm_content=profile&utm_medium=member_ios" },
     { name: "GitHub", icon: <Github className="w-4 h-4" />, url: "https://github.com/JaphetCommits" },
-    { name: "Instagram", icon: <Instagram className="w-4 h-4" />, url: "https://instagram.com/japhet" },
+    { name: "Instagram", icon: <Instagram className="w-4 h-4" />, url: "https://instagram.com/japhetbastillada" },
   ];
 
   const contactActions = [
@@ -81,10 +81,10 @@ export default function FooterSection() {
       transition={{ duration: 0.45, ease: "easeOut" }}
     >
       <div className="flex flex-col lg:flex-row justify-between gap-10 sm:gap-16 lg:gap-24 mb-10 sm:mb-16 max-w-7xl mx-auto">
-        
+
         {/* Left Side: Call to Action & Contact Cards */}
         <div className="lg:w-7/12 flex flex-col">
-          <motion.h2 
+          <motion.h2
             className="text-[2rem] leading-[1.1] sm:text-6xl font-semibold tracking-tighter text-foreground mb-4"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -93,7 +93,7 @@ export default function FooterSection() {
           >
             Let's create something <span className="text-muted-foreground italic">impactful.</span>
           </motion.h2>
-          <motion.p 
+          <motion.p
             className="text-sm sm:text-base text-muted-foreground max-w-md mb-6 sm:mb-8"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -102,7 +102,7 @@ export default function FooterSection() {
           >
             I'm currently available for freelance projects and full-time roles. If you're looking for a developer to help bring your ideas to life, let's connect.
           </motion.p>
-          
+
           <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3">
             {contactActions.map((action, i) => (
               <motion.a
@@ -119,7 +119,7 @@ export default function FooterSection() {
                 whileHover={{ y: -2 }}
               >
                 <div className="absolute top-1/2 -translate-y-1/2 sm:translate-y-0 sm:top-0 right-0 p-4 opacity-60 sm:opacity-0 group-hover:opacity-100 transform sm:translate-x-2 sm:-translate-y-2 group-hover:translate-x-0 group-hover:translate-y-0 transition-all duration-300">
-                   <ArrowUpRight className="w-5 h-5 text-foreground" />
+                  <ArrowUpRight className="w-5 h-5 text-foreground" />
                 </div>
                 <div className="text-muted-foreground group-hover:text-foreground transition-colors duration-300 flex-shrink-0">
                   {action.icon}
@@ -139,7 +139,7 @@ export default function FooterSection() {
 
         {/* Right Side: Links & Info */}
         <div className="lg:w-4/12 grid grid-cols-2 gap-6 sm:gap-10">
-          
+
           {/* Memberships */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -226,7 +226,7 @@ export default function FooterSection() {
       </div>
 
       {/* Footer Bottom Bar */}
-      <motion.div 
+      <motion.div
         className="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center text-center gap-3 sm:gap-4 pt-6 border-t border-border"
         initial={{ opacity: 0 }}
         whileInView={{ opacity: 1 }}
