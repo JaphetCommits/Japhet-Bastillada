@@ -164,8 +164,8 @@ export default function InstagramHighlights() {
   }, [activeHighlightIndex, activeSlideIndex, isPaused, slideDuration]);
 
   return (
-    <div className="w-full mb-4">
-      <div className="flex gap-4 overflow-x-auto pb-2 scrollbar-hide snap-x">
+    <div className="w-full mb-4 flex justify-center">
+      <div className="flex justify-center gap-4 sm:gap-6 overflow-x-auto pb-2 scrollbar-hide snap-x px-4 w-full max-w-full">
         {HIGHLIGHTS.map((highlight, index) => (
           <div 
             key={highlight.id} 
