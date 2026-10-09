@@ -10,7 +10,7 @@ import RecentCertifications from "@/components/RecentCertifications";
 import Gallery from "@/components/Gallery";
 import Documentaries from "@/components/Documentaries";
 import FooterSection from "@/components/FooterSection";
-import { ChatWidget } from "@/components/ChatWidget";
+
 import { useScrollReveal, type ScrollRevealType } from "@/hooks/useScrollReveal";
 
 function RevealCard({ 
@@ -44,7 +44,7 @@ import InstagramHighlights from "@/components/InstagramHighlights";
 export default function HomePage() {
   return (
     <div className="min-h-screen overflow-x-hidden">
-      <ChatWidget />
+      
       <div className="max-w-5xl mx-auto px-3 sm:px-4 py-3 sm:py-6 pb-24 sm:pb-6">
 
         {/* Profile Header Block */}

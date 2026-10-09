@@ -56,7 +56,8 @@ export default function PortfolioChatbot(): React.JSX.Element {
       // Exclude the initial welcome greeting from the history payload sent to the API
       const historyPayload = updatedMessages.slice(1);
 
-      const response = await fetch("http://localhost:3001/api/chat", {
+      const apiUrl = import.meta.env.DEV ? "http://localhost:3001/api/chat" : "/api/chat";
+      const response = await fetch(apiUrl, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ 
