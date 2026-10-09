@@ -182,11 +182,11 @@ export default function InstagramHighlights() {
                 <img 
                   src={highlight.cover} 
                   alt={highlight.title} 
-                  className="w-14 h-14 sm:w-16 sm:h-16 rounded-full object-cover"
+                  className="w-[50px] h-[50px] sm:w-[58px] sm:h-[58px] rounded-full object-cover"
                 />
               </div>
             </div>
-            <span className="text-[11px] sm:text-xs font-medium text-foreground">
+            <span className="text-[10px] sm:text-[11px] font-medium text-foreground">
               {highlight.title}
             </span>
           </div>
