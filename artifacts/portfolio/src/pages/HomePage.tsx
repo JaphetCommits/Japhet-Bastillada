@@ -1,3 +1,4 @@
+import InstagramHighlights from '@/components/InstagramHighlights';
 import { motion } from "framer-motion";
 import ProfileHeader from "@/components/ProfileHeader";
 import AboutSection from "@/components/AboutSection";
@@ -38,6 +39,8 @@ function RevealCard({
   );
 }
 
+import InstagramHighlights from "@/components/InstagramHighlights";
+
 export default function HomePage() {
   return (
     <div className="min-h-screen overflow-x-hidden">
@@ -53,6 +56,11 @@ export default function HomePage() {
         >
           <ProfileHeader />
         </motion.div>
+
+        {/* Instagram Highlights (Stories) */}
+        <RevealCard delay={0.02} type="fadeUp">
+          <InstagramHighlights />
+        </RevealCard>
 
         {/* Main Grid Layout */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-3 sm:gap-4 items-start">
