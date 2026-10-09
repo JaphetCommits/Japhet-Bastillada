@@ -58,9 +58,14 @@ export default function HomePage() {
         </motion.div>
 
         {/* Instagram Highlights (Stories) */}
-        <RevealCard delay={0.02} type="fadeUp">
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.45, ease: "easeOut", delay: 0.02 }}
+        >
           <InstagramHighlights />
-        </RevealCard>
+        </motion.div>
 
         {/* Main Grid Layout */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-3 sm:gap-4 items-start">

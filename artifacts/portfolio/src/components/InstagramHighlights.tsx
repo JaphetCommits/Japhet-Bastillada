@@ -164,7 +164,7 @@ export default function InstagramHighlights() {
   }, [activeHighlightIndex, activeSlideIndex, isPaused, slideDuration]);
 
   return (
-    <div className="w-full bg-card rounded-lg border border-border p-4 mb-4">
+    <div className="w-full mb-4">
       <div className="flex gap-4 overflow-x-auto pb-2 scrollbar-hide snap-x">
         {HIGHLIGHTS.map((highlight, index) => (
           <div 
